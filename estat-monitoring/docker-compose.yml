@@ -1,0 +1,193 @@
+name: estat-monitoring
+
+# Barcha servislarni kuzatadi. Eng oxirida ishga tushiriladi: gateway, core, auth, inspector va admin
+# yaratgan docker tarmoqlariga ulanadi.
+services:
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: ${PROJECT_NAME}_prometheus
+    restart: always
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - internal
+      # Servislarning /metrics portlari shu tarmoqda
+      - shared
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - alertmanager
+      - blackbox-exporter
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    container_name: ${PROJECT_NAME}_alertmanager
+    restart: always
+    entrypoint: [ "sh", "/entrypoint.sh" ]
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ./alertmanager/entrypoint.sh:/entrypoint.sh:ro
+      - alertmanager_data:/alertmanager
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:9093:9093"
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    container_name: ${PROJECT_NAME}_grafana
+    restart: always
+    networks:
+      - internal
+      # Gateway /grafana/ ni shu tarmoq orqali uzatadi (host porti ochilmaydi)
+      - shared
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD .env da berilishi shart}
+      - GF_SERVER_ROOT_URL=${GRAFANA_ROOT_URL:-http://localhost:8088/grafana/}
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_SECURITY_DISABLE_GRAVATAR=true
+      - GF_SECURITY_COOKIE_SAMESITE=strict
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_ANALYTICS_CHECK_FOR_UPDATES=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+  # Gateway orqali HTTP va to'g'ridan-to'g'ri TCP (gRPC, pgbouncer) tekshiruvlari
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.27.0
+    container_name: ${PROJECT_NAME}_blackbox_exporter
+    restart: always
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks:
+      - internal
+      - shared
+
+  # Konteynerlar holati, CPU va xotira
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.55.1
+    container_name: ${PROJECT_NAME}_cadvisor
+    restart: always
+    privileged: true
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+      - --store_container_labels=false
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - internal
+
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: ${PROJECT_NAME}_nginx_exporter
+    restart: always
+    command:
+      - --nginx.scrape-uri=http://${GATEWAY_HOST:-estat_gateway_nginx}:8089/stub_status
+    networks:
+      - internal
+      - shared
+
+  postgres-exporter-core:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    container_name: ${PROJECT_NAME}_postgres_exporter_core
+    restart: always
+    networks:
+      - internal
+      # Core Postgres umumiy tarmoqda emas, faqat exporter uning ichki tarmog'iga ulanadi
+      - core_backend
+    environment:
+      - DATA_SOURCE_URI=estat_db:5432/${CORE_DB_NAME}?sslmode=disable
+      - DATA_SOURCE_USER=${CORE_DB_USER}
+      - DATA_SOURCE_PASS=${CORE_DB_PASSWORD:?CORE_DB_PASSWORD .env da berilishi shart}
+
+  postgres-exporter-auth:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    container_name: ${PROJECT_NAME}_postgres_exporter_auth
+    restart: always
+    networks:
+      - internal
+      - shared
+    environment:
+      - DATA_SOURCE_URI=estat_auth_db:5432/${AUTH_DB_NAME}?sslmode=disable
+      - DATA_SOURCE_USER=${AUTH_DB_USER}
+      - DATA_SOURCE_PASS=${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD .env da berilishi shart}
+
+  postgres-exporter-inspector:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    container_name: ${PROJECT_NAME}_postgres_exporter_inspector
+    restart: always
+    networks:
+      - internal
+      - shared
+    environment:
+      - DATA_SOURCE_URI=estat_inspector_db:5432/${INSPECTOR_DB_NAME}?sslmode=disable
+      - DATA_SOURCE_USER=${INSPECTOR_DB_USER}
+      - DATA_SOURCE_PASS=${INSPECTOR_DB_PASSWORD:?INSPECTOR_DB_PASSWORD .env da berilishi shart}
+
+  # Redis'lar umumiy tarmoqqa chiqarilmaydi: ikkalasining ham `redis` alias'i bor, core adashib auth'nikiga ulanib qolardi
+  redis-exporter-core:
+    image: oliver006/redis_exporter:v1.74.0
+    container_name: ${PROJECT_NAME}_redis_exporter_core
+    restart: always
+    networks:
+      - internal
+      - core_backend
+    environment:
+      - REDIS_ADDR=redis://estat_redis:6379
+      - REDIS_PASSWORD=${CORE_REDIS_PASSWORD:?CORE_REDIS_PASSWORD .env da berilishi shart}
+
+  redis-exporter-auth:
+    image: oliver006/redis_exporter:v1.74.0
+    container_name: ${PROJECT_NAME}_redis_exporter_auth
+    restart: always
+    networks:
+      - internal
+      - auth_internal
+    environment:
+      - REDIS_ADDR=redis://estat_auth_redis:6379
+      - REDIS_PASSWORD=${AUTH_REDIS_PASSWORD:?AUTH_REDIS_PASSWORD .env da berilishi shart}
+
+# Ma'lumot estat-core'dan ko'chirildi: tarix saqlanib qolishi uchun o'sha volume'lar ishlatiladi
+volumes:
+  prometheus_data:
+    name: e-stat-new-backend_prometheus_data
+    external: true
+  grafana_data:
+    name: e-stat-new-backend_grafana_data
+    external: true
+  alertmanager_data: { }
+
+networks:
+  internal: { }
+  shared:
+    # estat-gateway yaratadi: avval gateway ishga tushiriladi
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    external: true
+  core_backend:
+    name: estat-core_backend
+    external: true
+  auth_internal:
+    name: estat-auth_internal
+    external: true

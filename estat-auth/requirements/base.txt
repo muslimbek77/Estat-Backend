@@ -1,0 +1,23 @@
+fastapi[standard]
+sqlalchemy[asyncio]
+asyncpg
+pydantic
+pydantic-settings
+python-dotenv
+fastapi-pagination
+pyjwt[crypto]>=2.8
+redis
+hiredis
+argon2-cffi
+gunicorn
+alembic
+orjson
+# zoneinfo uchun (Windows va slim image larda tizim tz bazasi bo'lmasligi mumkin)
+tzdata
+cryptography
+grpcio
+grpcio-tools
+grpcio-health-checking
+mypy-protobuf
+invoke
+prometheus-fastapi-instrumentator

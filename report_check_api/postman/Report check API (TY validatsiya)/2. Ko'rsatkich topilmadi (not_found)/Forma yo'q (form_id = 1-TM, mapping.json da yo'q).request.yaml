@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "{{inn}}",
+      "form_id": "1-TM",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "01",
+      "code_1": "0100",
+      "code_2": "0110",
+      "column": "03",
+      "value": 100.00,
+      "condition": "katta yoki teng"
+    }
+order: 7000

@@ -1,0 +1,45 @@
+### O'zgaruvchilar: http-client.env.json yoki shu yerda
+@host = http://127.0.0.1:8787
+@token = <API_TOKENS dagi token>
+
+### Ko'rsatkichni tekshirish
+POST {{host}}/api/v1/report/check
+Content-Type: application/json; charset=UTF-8
+Authorization: Bearer {{token}}
+
+{
+  "inn": "301234567",
+  "form_id": "820",
+  "yil": 2025,
+  "period": "41",
+  "section": "02",
+  "code_1": "201",
+  "code_2": "",
+  "code_3": "",
+  "code_4": "",
+  "code_5": "",
+  "code_6": "",
+  "code_7": "",
+  "column": "01",
+  "value": 10.00,
+  "condition": "katta yoki teng"
+}
+
+### katta nol (value e'tiborga olinmaydi)
+POST {{host}}/api/v1/report/check
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"inn": "301234567", "form_id": "820", "yil": 2025, "period": "41", "section": "02",
+ "code_1": "201", "column": "01", "condition": "katta nol"}
+
+### Noto'g'ri condition → 400
+POST {{host}}/api/v1/report/check
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"inn": "301234567", "form_id": "820", "yil": 2025, "period": "41", "section": "02",
+ "code_1": "201", "column": "01", "value": 1, "condition": "kattaroq"}
+
+### Health
+GET {{host}}/api/v1/health

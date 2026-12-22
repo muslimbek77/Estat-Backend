@@ -1,0 +1,31 @@
+services:
+
+  # O'z bazasi yo'q: estat-core, estat-auth va estat-inspector-service Postgres'lariga shared tarmoq orqali ulanadi
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      additional_contexts:
+        estat-protos: ../estat-protos
+    image: ${PROJECT_NAME}_app_img:latest
+    container_name: ${PROJECT_NAME}_app
+    restart: always
+    networks:
+      # Gateway (/admin/), servis bazalari va estat-auth gRPC shu tarmoqda
+      - shared
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8081}:8000"
+    env_file:
+      - .env
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=4)" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  shared:
+    # estat-gateway yaratadi: avval gateway ishga tushiriladi
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    external: true

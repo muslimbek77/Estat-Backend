@@ -1,0 +1,16 @@
+$kind: collection
+description: "TY 7.9: format buzilgan yoki majburiy maydon yo'q. message da qaysi maydon ekani yoziladi."
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test('400 Bad Request', () => {
+          pm.response.to.have.status(400);
+          const b = pm.response.json();
+          pm.expect(b.code).to.eql(400);
+          pm.expect(b.not_found).to.eql(false);
+          pm.expect(b.result).to.eql(false);
+      });
+      const expected = pm.variables.get('expected_message');
+      if (expected) pm.test('message: ' + expected, () => pm.expect(pm.response.json().message).to.eql(expected));
+    language: text/javascript
+order: 3000

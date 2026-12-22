@@ -1,0 +1,17 @@
+modules:
+  http_gateway:
+    prober: http
+    timeout: 10s
+    http:
+      method: GET
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      # Servislar ALLOWED_HOSTS ni tekshiradi, konteyner nomi u yerda yo'q
+      headers:
+        Host: localhost
+
+  tcp_connect:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      preferred_ip_protocol: ip4

@@ -1,0 +1,6 @@
+.env
+*.pem
+data/certbot/
+
+# Lokal hujjat
+INV_COMMANDS.md

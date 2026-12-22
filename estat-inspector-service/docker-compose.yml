@@ -1,0 +1,70 @@
+services:
+
+  db:
+    image: postgres:17.11-alpine
+    container_name: ${PROJECT_NAME}_db
+    restart: always
+    networks:
+      - internal
+      # estat-admin shu orqali ulanadi (host porti ochilmaydi, faqat docker tarmog'i)
+      - shared
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD .env da berilishi shart}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      # Lokal alembic/pgAdmin uchun, faqat shu kompyuterdan
+      - "127.0.0.1:${DB_HOST_PORT:-5444}:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      # gRPC kontraktlari yonma-yon repodan (Desktop/estat-protos)
+      additional_contexts:
+        estat-protos: ../estat-protos
+    image: ${PROJECT_NAME}_app_img:latest
+    container_name: ${PROJECT_NAME}_app
+    restart: always
+    volumes:
+      - ./app/logs:/var/log/app
+    networks:
+      - internal
+      # Gateway (nginx) va boshqa servislar (core/auth gRPC orqali) shu tarmoqdan ulanadi
+      - shared
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8071}:8000"
+      - "127.0.0.1:${GRPC_HOST_PORT:-15054}:50051"
+    expose:
+      - "9100"
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=${PROJECT_NAME}_db
+      - DB_PORT=5432
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "-H", "Host: localhost", "http://127.0.0.1:8000/api/v1/common/health/" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_data: { }
+
+networks:
+  internal: { }
+  shared:
+    # estat-gateway yaratadi: avval gateway ishga tushiriladi
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    external: true

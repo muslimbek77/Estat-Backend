@@ -1,0 +1,3 @@
+$kind: collection
+description: "Token uch xil usulda qabul qilinadi: Bearer, X-API-Key, Basic (login = mijoz nomi, parol = token)."
+order: 4000

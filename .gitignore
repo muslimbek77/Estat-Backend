@@ -1,0 +1,55 @@
+# Environment va maxfiy kalitlar
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE va operatsion tizim
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Loglar, lokal bazalar va dump'lar
+*.log
+logs/
+*.sqlite3
+*.db
+dump.sql
+postgres/
+
+# TLS/ACME va lokal build natijalari
+certbot/
+data/certbot/
+staticfiles/
+media/
+dist/
+build/
+
+# Ichki ishchi qaydlar va shaxsiy hisobotlar
+work-tree.txt
+Untitled-*.md
+My Daily Report/
+hisobot-bugungi-*.pdf
+ESTAT_TZ_bajarilish_holati_va_yakunlash_rejasi.md
+ESTAT_texnik_topshiriq.pdf

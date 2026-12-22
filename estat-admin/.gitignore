@@ -1,0 +1,27 @@
+# Maxfiy ma'lumotlar
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+app/static/
+staticfiles/
+media/
+*.log
+logs/
+
+# gRPC generatsiya qilingan kod (Dockerfile ichida yaratiladi)
+*_pb2.py
+*_pb2_grpc.py
+*_pb2.pyi
+*_pb2_grpc.pyi
+
+# IDE
+.idea/
+.vscode/
+.DS_Store

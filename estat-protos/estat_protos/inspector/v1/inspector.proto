@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+// estat-inspector-service kontrakti. Server: estat-inspector-service. Mijoz: estat-core.
+// Maydon raqamlarini hech qachon qayta ishlatmang: o'chirilgan maydon `reserved` ga yoziladi.
+package estat.inspector.v1;
+
+service InspectorService {
+    // Foydalanuvchining (estat-auth users.id) inspektor profili va ish doirasi. Profil yo'q bo'lsa NOT_FOUND
+    rpc GetInspectorByUser (GetInspectorByUserRequest) returns (Inspector);
+    // Boshqarmaning faol inspektorlari (hisobotni boshqa inspektorga biriktirish uchun)
+    rpc ListDepartmentInspectors (ListDepartmentInspectorsRequest) returns (ListDepartmentInspectorsResponse);
+}
+
+message GetInspectorByUserRequest {
+    int64 user_id = 1;
+}
+
+message ListDepartmentInspectorsRequest {
+    int64 department_id = 1;
+}
+
+message ListDepartmentInspectorsResponse {
+    repeated Inspector inspectors = 1;
+}
+
+message Inspector {
+    int64 id = 1;
+    int64 user_id = 2;
+    int64 department_id = 3;
+    string department_name = 4;
+    // Boshqarma hududi: SOATO prefiksi ('1726' - Toshkent sh.). Tashkilot soato'si shu bilan boshlansa - hududda
+    string department_region_code = 5;
+    // Markaziy apparat: butun respublika (department_region_code hisobga olinmaydi)
+    bool department_is_central = 9;
+    string position = 6;
+    // Profil va boshqarma ikkalasi ham faol bo'lsa true
+    bool is_active = 7;
+    // Bo'sh bo'lsa - boshqarmaning butun hududi
+    repeated InspectorScope scopes = 8;
+}
+
+message InspectorScope {
+    // proto3 optional: maydon berilmagan (NULL, cheklov yo'q) va 0 / "" farqlanadi
+    optional int64 sphere_id = 1;
+    optional string form_code = 2;
+    optional string region_code = 3;
+}

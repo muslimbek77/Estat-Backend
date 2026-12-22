@@ -1,0 +1,103 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]
+
+  # FastAPI servislari (gunicorn master METRICS_PORT da beradi)
+  - job_name: app
+    static_configs:
+      - targets: ["estat_app:9100"]
+        labels: { service: core }
+      - targets: ["estat_auth_app:9100"]
+        labels: { service: auth }
+      - targets: ["estat_inspector_app:9100"]
+        labels: { service: inspector }
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter-core:9187"]
+        labels: { service: core }
+      - targets: ["postgres-exporter-auth:9187"]
+        labels: { service: auth }
+      - targets: ["postgres-exporter-inspector:9187"]
+        labels: { service: inspector }
+
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter-core:9121"]
+        labels: { service: core }
+      - targets: ["redis-exporter-auth:9121"]
+        labels: { service: auth }
+
+  # MinIO metrikalari (faqat ichki tarmoqda, MINIO_PROMETHEUS_AUTH_TYPE=public)
+  # estat_minio emas: MinIO Host sarlavhasidagi `_` ni qabul qilmaydi va 400 qaytaradi
+  - job_name: minio
+    metrics_path: /minio/v2/metrics/cluster
+    static_configs:
+      - targets: ["minio:9000"]
+        labels: { service: minio }
+
+  - job_name: nginx
+    static_configs:
+      - targets: ["nginx-exporter:9113"]
+        labels: { service: gateway }
+
+  - job_name: cadvisor
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+  # Gateway orqali: foydalanuvchi ko'radigan haqiqiy yo'l tekshiriladi
+  - job_name: blackbox-http
+    metrics_path: /probe
+    params:
+      module: [http_gateway]
+    static_configs:
+      - targets: ["http://estat_gateway_nginx/health"]
+        labels: { service: gateway }
+      - targets: ["http://estat_gateway_nginx/auth/api/v1/common/health/"]
+        labels: { service: auth }
+      - targets: ["http://estat_gateway_nginx/core/api/v1/common/health/"]
+        labels: { service: core }
+      - targets: ["http://estat_gateway_nginx/inspector/api/v1/common/health/"]
+        labels: { service: inspector }
+      - targets: ["http://estat_gateway_nginx/admin/login/"]
+        labels: { service: admin }
+    relabel_configs: &blackbox_relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  - job_name: blackbox-tcp
+    metrics_path: /probe
+    params:
+      module: [tcp_connect]
+    static_configs:
+      - targets: ["estat_app:50051"]
+        labels: { service: core-grpc }
+      - targets: ["estat_auth_app:50051"]
+        labels: { service: auth-grpc }
+      - targets: ["estat_inspector_app:50051"]
+        labels: { service: inspector-grpc }
+      - targets: ["estat_pgbouncer:6432"]
+        labels: { service: pgbouncer }
+    relabel_configs: *blackbox_relabel

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "{{inn}}",
+      "form_id": "{{form_id}}",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "{{section}}",
+      "code_1": "{{code_1}}",
+      "column": "99",
+      "value": 1,
+      "condition": "teng"
+    }
+order: 6000

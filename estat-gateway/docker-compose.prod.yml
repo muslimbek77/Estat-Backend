@@ -1,0 +1,49 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/production/Dockerfile
+    image: ${PROJECT_NAME}_nginx_img:latest
+    container_name: ${PROJECT_NAME}_nginx
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    networks:
+      - shared
+    volumes:
+      - ${FRONTEND_DIST:-./data/www}:/data/vol/frontend/dist:ro
+      - ./data/certbot/conf:/etc/letsencrypt:ro
+      - ./data/certbot/www:/var/www/certbot:ro
+      - nginx_logs:/data/logs
+    env_file:
+      - ./.env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  certbot:
+    image: certbot/certbot:v2.11.0
+    container_name: ${PROJECT_NAME}_certbot
+    restart: unless-stopped
+    volumes:
+      - ./data/certbot/conf:/etc/letsencrypt
+      - ./data/certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  nginx_logs:
+    driver: local
+
+networks:
+  shared:
+    # Umumiy tarmoq shu yerda yaratiladi; estat-core, estat-auth va boshqalar unga `external` bo'lib ulanadi
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    driver: bridge

@@ -1,0 +1,193 @@
+name: estat-core
+
+services:
+
+  db:
+    # Minor versiya aniq: `postgres:15` keyingi build'da kutilmaganda yangilanmasin
+    image: postgres:15.18
+    container_name: ${PROJECT_NAME}_db
+    restart: always
+    networks:
+      - backend
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./dump.sql:/docker-entrypoint-initdb.d/dump.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.25.2-p0
+    container_name: ${PROJECT_NAME}_pgbouncer
+    networks:
+      - backend
+      # estat-admin core bazasiga shu orqali ulanadi (host porti ochilmaydi)
+      - shared
+    restart: always
+    expose:
+      - "6432"
+    env_file:
+      - .env
+    environment:
+      - POSTGRESQL_HOST=${PROJECT_NAME}_db
+      - POSTGRESQL_PORT_NUMBER=5432
+      - POSTGRESQL_USERNAME=${DB_USER}
+      - POSTGRESQL_PASSWORD=${DB_PASSWORD}
+      - PGBOUNCER_PORT=6432
+      - PGBOUNCER_ADMIN_USERS=${DB_USER}
+      - PGBOUNCER_STATS_USERS=${DB_USER}
+    volumes:
+      - ./pgbouncer/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+      - ./pgbouncer/userlist.txt:/etc/pgbouncer/userlist.txt:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -p 6432 -U ${DB_USER} || exit 1" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      # gRPC kontraktlari yonma-yon repodan (Desktop/estat-protos)
+      additional_contexts:
+        estat-protos: ../estat-protos
+    image: ${PROJECT_NAME}_app_img:latest
+    container_name: ${PROJECT_NAME}_app
+    # Ilgari yo'q edi: Docker/host qayta ishga tushganda core o'chiq qolib ketardi
+    restart: always
+    entrypoint: /scripts/entrypoint.sh
+    volumes:
+      - ./app/logs:/var/log/app
+    networks:
+      - backend
+      # Gateway (nginx) va estat-auth bilan umumiy tarmoq
+      - shared
+    ports:
+      - "127.0.0.1:8051:8000"
+      - "127.0.0.1:${GRPC_HOST_PORT:-15052}:50051"
+    expose:
+      - "9100"
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=${PROJECT_NAME}_pgbouncer
+      - DB_PORT=6432
+      - DB_PGBOUNCER=1
+      # alembic pgbouncer'ni chetlab o'tadi (DDL va advisory lock transaction mode'da ishonchsiz)
+      - MIGRATION_DB_HOST=${PROJECT_NAME}_db
+      - MIGRATION_DB_PORT=5432
+      - MINIO_ENDPOINT=http://minio:9000
+      - REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "-H", "Host: localhost", "http://127.0.0.1:8000/api/v1/common/health/" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:7.4.5-alpine
+    container_name: ${PROJECT_NAME}_redis
+    restart: always
+    command: >
+      redis-server
+      --requirepass "${REDIS_PASSWORD:?REDIS_PASSWORD .env da berilishi shart}"
+      --maxmemory 256mb
+      --maxmemory-policy volatile-ttl
+      --save ""
+      --appendonly no
+    networks:
+      - backend
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
+    environment:
+      - REDISCLI_AUTH=${REDIS_PASSWORD}
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: ${PROJECT_NAME}_minio
+    restart: always
+    command: server /data --console-address ":9001"
+    networks:
+      - backend
+      # dev/prod'da gateway files.<domen> orqali tashqariga chiqaradi
+      - shared
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:?MINIO_ROOT_USER .env da berilishi shart}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD .env da berilishi shart}
+      - MINIO_PROMETHEUS_AUTH_TYPE=public
+      - MINIO_BROWSER_REDIRECT_URL=${MINIO_CONSOLE_URL:-http://localhost:9001}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: [ "CMD", "mc", "ready", "local" ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  minio-init:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: ${PROJECT_NAME}_minio_init
+    networks:
+      - backend
+    entrypoint: [ "sh", "/init.sh" ]
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+      - MINIO_BUCKET=${MINIO_BUCKET:-estat}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY .env da berilishi shart}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:?MINIO_SECRET_KEY .env da berilishi shart}
+    volumes:
+      - ./minio/init.sh:/init.sh:ro
+    depends_on:
+      minio:
+        condition: service_healthy
+
+
+  # Django admin alohida servisga ko'chirildi: Desktop/estat-admin (eski ./admin papkasi endi ishlatilmaydi)
+  # Prometheus, Grafana va exporter'lar alohida servisga ko'chirildi: Desktop/estat-monitoring
+
+# Papka ilgari `e-stat-new-backend` deb atalgan va mavjud ma'lumot (baza, minio) shu nomdagi
+# volume'larda. Nomlar aniq yozilgan: loyiha nomi o'zgarsa ham shu volume'lar ishlatiladi.
+volumes:
+  postgres_data:
+    name: e-stat-new-backend_postgres_data
+  minio_data:
+    name: e-stat-new-backend_minio_data
+
+
+networks:
+  backend: { }
+  shared:
+    # estat-gateway yaratadi: avval gateway ishga tushiriladi
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    external: true

@@ -1,0 +1,20 @@
+/* Autocomplete (select2) maydonlari jazzmin'da chegarasiz ko'rinadi - oddiy inputlar bilan bir xil qilamiz */
+.select2-container .select2-selection--single,
+.select2-container .select2-selection--multiple {
+    border: 1px solid #ced4da !important;
+    border-radius: .25rem !important;
+    min-height: calc(2.25rem + 2px);
+    background-color: #fff;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    line-height: calc(2.25rem);
+    padding-left: .75rem;
+}
+.select2-container .select2-selection--single .select2-selection__arrow {
+    height: calc(2.25rem);
+}
+.select2-container--focus .select2-selection,
+.select2-container--open .select2-selection {
+    border-color: #80bdff !important;
+    box-shadow: 0 0 0 .2rem rgba(0, 123, 255, .25);
+}

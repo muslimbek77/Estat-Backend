@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+// estat-auth kontrakti. Server: estat-auth. Mijozlar: estat-core, estat-inspector-service, estat-admin.
+// Maydon raqamlarini hech qachon qayta ishlatmang: o'chirilgan maydon `reserved` ga yoziladi.
+package estat.auth.v1;
+
+service UserService {
+    // Bitta foydalanuvchi. Topilmasa NOT_FOUND
+    rpc GetUser (GetUserRequest) returns (User);
+    // Bir nechta foydalanuvchi (ro'yxatlarda N+1 so'rovdan qochish uchun, ko'pi bilan 500 ta). Topilmaganlari qaytmaydi
+    rpc GetUsers (GetUsersRequest) returns (GetUsersResponse);
+    // Access tokenni to'liq tekshiradi: imzo, muddat, sessiya ochiqligi va foydalanuvchi faolligi.
+    // Oddiy so'rovlarda servislar tokenni o'zi (public key bilan) tekshiradi; bu faqat muhim amallar uchun
+    rpc VerifyToken (VerifyTokenRequest) returns (VerifyTokenResponse);
+    // Foydalanuvchining barcha sessiyalarini yopadi (estat-admin bloklaganda / rolini yoki parolini o'zgartirganda)
+    rpc RevokeSessions (RevokeSessionsRequest) returns (RevokeSessionsResponse);
+}
+
+message GetUserRequest {
+    int64 id = 1;
+}
+
+message GetUsersRequest {
+    repeated int64 ids = 1;
+}
+
+message GetUsersResponse {
+    repeated User users = 1;
+}
+
+message VerifyTokenRequest {
+    string token = 1;
+}
+
+message VerifyTokenResponse {
+    bool valid = 1;
+    User user = 2;
+    // valid=false bo'lsa sababi: expired, invalid, session_revoked, inactive, not_found
+    string reason = 3;
+}
+
+message RevokeSessionsRequest {
+    int64 user_id = 1;
+}
+
+message RevokeSessionsResponse {
+    // Yopilgan sessiyalar soni
+    int32 revoked = 1;
+}
+
+message User {
+    int64 id = 1;
+    string username = 2;
+    string full_name = 3;
+    string phone = 4;
+    string email = 5;
+    string role = 6;
+    bool is_active = 7;
+    // F.I.Sh. bitta matn ("Familiya Ism Otasining ismi"); alohida qismlar endi saqlanmaydi
+    reserved 8, 9, 10, 11;
+    reserved "schema_name", "last_name", "first_name", "middle_name";
+    string language = 12;
+}

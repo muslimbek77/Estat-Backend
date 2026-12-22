@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "{{inn}}",
+      "form_id": "{{form_id}}",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "{{section}}",
+      "code_1": "{{code_1}}",
+      "column": "{{column}}",
+      "value": {{value}},
+      "condition": "teng"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('200, topildi', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().not_found).to.eql(false); });
+    language: text/javascript
+order: 3000

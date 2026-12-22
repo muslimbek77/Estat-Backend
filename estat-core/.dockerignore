@@ -1,0 +1,13 @@
+.git
+.idea
+.venv
+venv
+.env
+**/__pycache__
+**/*.pyc
+app/logs
+dump.sql
+postgres
+static
+scripts/demo
+scripts/legacy_rules

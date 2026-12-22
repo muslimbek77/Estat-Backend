@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: fab31f76-b5a2-42e9-8211-39f9dfb5c16e
+
+localResources:
+  collections:
+    - ../Report check API (TY validatsiya)
+  environments:
+    - ../report_check.local.environment.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Report check API (TY validatsiya): 6f1d6c2e-8b1a-4c55-9a35-2f3c9e0b7a11

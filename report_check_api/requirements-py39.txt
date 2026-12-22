@@ -1,0 +1,8 @@
+# Python 3.9 uchun (fastapi 0.129+ va uvicorn 0.40+ 3.10 talab qiladi). Asosiy — requirements.txt (Python 3.10+).
+# 32-bit Python (win32) uchun ham tayyor wheel bor versiyalar: psycopg2-binary 2.9.11+ va cryptography 44+ da win32 wheel yo'q.
+fastapi==0.128.8
+uvicorn[standard]==0.39.0
+psycopg2-binary==2.9.10
+cryptography==43.0.3
+python-dotenv==1.2.1
+redis==7.0.1

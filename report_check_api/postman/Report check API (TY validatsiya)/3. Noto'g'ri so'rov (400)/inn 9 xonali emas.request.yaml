@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "12345",
+      "form_id": "{{form_id}}",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "{{section}}",
+      "code_1": "{{code_1}}",
+      "column": "{{column}}",
+      "value": 1,
+      "condition": "teng"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set('expected_message', "inn maydoni 9 xonali raqam bo'lishi kerak");
+    language: text/javascript
+order: 2000

@@ -1,0 +1,31 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/local/Dockerfile
+    image: ${PROJECT_NAME}_nginx_img:latest
+    container_name: ${PROJECT_NAME}_nginx
+    restart: unless-stopped
+    ports:
+      - '${NGINX_PORT:-80}:80'
+    networks:
+      - shared
+    volumes:
+      - ./data/www:/data/vol/www:ro
+      - nginx_logs:/data/logs
+    env_file:
+      - ./.env
+    healthcheck:
+      test: [ 'CMD', 'wget', '-qO-', 'http://127.0.0.1/health' ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  nginx_logs:
+    driver: local
+
+networks:
+  shared:
+    name: ${SHARED_NETWORK:-estat_shared_net}
+    driver: bridge

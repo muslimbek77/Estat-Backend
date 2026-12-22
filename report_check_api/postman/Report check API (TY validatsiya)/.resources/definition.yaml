@@ -1,0 +1,49 @@
+$kind: collection
+description: |-
+  Statistik hisobot ko'rsatkichini tekshirish — POST /api/v1/report/check.
+
+  Ishlatish:
+  1. Servisni ishga tushiring: `venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8787`
+  2. Postman'da `report_check.local` environment'ini import qilib tanlang (token va inn shunda).
+  3. Collection Runner bilan butun to'plamni yuguring — har bir so'rovda avtomatik testlar bor.
+
+  Javob har doim: `{not_found, result, code, message}`. Hisobotdagi qiymatning o'zi hech qachon qaytmaydi.
+
+  Eslatma: bitta ko'rsatkichga kunlik limit bor (INDICATOR_LIMIT_PER_DAY, lokal .env da). Runner'ni ko'p marta yugursangiz 429 chiqadi — servisni qayta ishga tushirsangiz hisoblagich nolga tushadi.
+variables:
+  baseUrl: http://127.0.0.1:8787
+  client: local
+  token: ""
+  inn: ""
+  form_id: "820"
+  yil: "2025"
+  period: "41"
+  section: "02"
+  code_1: "201"
+  column: "01"
+  value: "10.00"
+scripts:
+  - type: http:afterResponse
+    code: |-
+      // Barcha javoblar uchun umumiy tekshiruv: tana tuzilmasi TY 7.7 bo'yicha
+      if (pm.response.headers.get('Content-Type') && pm.response.headers.get('Content-Type').includes('application/json')) {
+          const b = pm.response.json();
+          if ('not_found' in b) {
+              pm.test('Javob tuzilmasi: not_found, result, code, message', () => {
+                  pm.expect(b).to.have.all.keys('not_found', 'result', 'code', 'message');
+                  pm.expect(b.not_found).to.be.a('boolean');
+                  pm.expect(b.result).to.be.a('boolean');
+              });
+              pm.test('not_found=true bo\'lsa result=false', () => {
+                  if (b.not_found) pm.expect(b.result).to.eql(false);
+              });
+          }
+      }
+      pm.test('Javob vaqti 3 soniyadan kam', () => pm.expect(pm.response.responseTime).to.be.below(3000));
+    language: text/javascript
+auth:
+  - id: 93c6f327-54ef-452a-ad10-b5837cea4d04
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

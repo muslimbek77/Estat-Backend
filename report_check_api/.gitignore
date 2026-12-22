@@ -1,0 +1,9 @@
+venv/
+.env
+logs/
+__pycache__/
+.pytest_cache/
+postman/*.postman_environment.json
+postman/*.environment.yaml
+.idea/
+.venv/

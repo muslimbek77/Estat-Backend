@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    container_name: report_check_api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LOG_DIR: /app/logs
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./logs:/app/logs
+      - ./mapping.json:/app/mapping.json:ro
+    ports:
+      - "127.0.0.1:8787:8000"   # tashqariga faqat nginx (HTTPS) orqali
+    depends_on: [redis]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]

@@ -1,0 +1,136 @@
+groups:
+  - name: availability
+    rules:
+      - alert: ServiceDown
+        expr: probe_success{job="blackbox-http"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.service }} gateway orqali javob bermayapti"
+          description: "{{ $labels.instance }} 1 daqiqadan beri ishlamayapti"
+
+      - alert: PortDown
+        expr: probe_success{job="blackbox-tcp"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.service }} portiga ulanib bo'lmayapti"
+          description: "{{ $labels.instance }} 1 daqiqadan beri yopiq"
+
+      - alert: ServiceSlow
+        expr: probe_duration_seconds{job="blackbox-http"} > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }} sekin javob bermoqda"
+          description: "Tekshiruv {{ $value | humanizeDuration }} davom etdi"
+
+      - alert: MetricsDown
+        expr: up{job!~"blackbox.*"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.job }} metrikalari olinmayapti"
+          description: "{{ $labels.instance }} ({{ $labels.service }}) 2 daqiqadan beri javob bermayapti"
+
+  - name: app
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum by (service) (rate(http_requests_total{job="app", status=~"5.."}[5m]))
+            / sum by (service) (rate(http_requests_total{job="app"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }}: 5xx xatolar ulushi 5% dan yuqori"
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (service, le) (rate(http_request_duration_seconds_bucket{job="app"}[5m]))) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }}: p95 javob vaqti 1 soniyadan oshdi"
+
+      - alert: TooMany401
+        expr: sum by (service) (rate(http_requests_total{job="app", status="401"}[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }}: 401 javoblar ko'paydi (token taxmin qilish / brute-force bo'lishi mumkin)"
+
+  - name: postgres
+    rules:
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.service }}: PostgreSQL ga ulanib bo'lmayapti"
+
+      - alert: PostgresConnectionsHigh
+        expr: |
+          sum by (service) (pg_stat_database_numbackends) / max by (service) (pg_settings_max_connections) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }}: PostgreSQL ulanishlari max_connections ning 80% idan oshdi"
+
+  - name: redis
+    rules:
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.service }}: Redis ga ulanib bo'lmayapti"
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9 and redis_memory_max_bytes > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.service }}: Redis xotirasi 90% dan oshdi"
+
+  - name: gateway
+    rules:
+      - alert: GatewayDown
+        expr: nginx_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Gateway nginx holatini berolmayapti"
+
+  - name: containers
+    rules:
+      # minio_init vazifasini bajarib o'zi to'xtaydi. Oyna 10 daqiqa: keyin servisni o'zi o'chirilgan deb hisoblaymiz
+      - alert: ContainerStopped
+        expr: |
+          time() - max by (name) (max_over_time(container_last_seen{name=~"estat.*", name!~".*_init"}[10m])) > 60
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.name }} konteyneri to'xtadi"
+
+      - alert: ContainerMemoryHigh
+        expr: |
+          container_memory_working_set_bytes{name=~"estat.*"}
+            / (container_spec_memory_limit_bytes{name=~"estat.*"} > 0) > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.name }}: xotira limitining 90% idan oshdi"

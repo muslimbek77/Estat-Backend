@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "{{inn}}",
+      "form_id": "{{form_id}}",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "{{section}}",
+      "code_1": "{{code_1}}",
+      "column": "{{column}}",
+      "value": 1,
+      "condition": "teng"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: notogri-token-0000000000
+scripts:
+  - type: afterResponse
+    code: pm.test('401', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 2000

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>E-Stat loyihalari bo'yicha qo'llanma</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+* { box-sizing: border-box; }
+body { color: #172033; font: 10pt/1.48 "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, h4 { color: #12355b; line-height: 1.2; }
+h1 { font-size: 29pt; margin: 0 0 10mm; }
+h2 { font-size: 19pt; margin: 0 0 5mm; border-bottom: 2px solid #d5e4f2; padding-bottom: 2mm; }
+h3 { font-size: 13pt; margin: 7mm 0 2mm; }
+h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; }
+p { margin: 1.5mm 0 3mm; }
+ul, ol { margin: 1mm 0 4mm; padding-left: 6mm; }
+li { margin: 1mm 0; }
+code, pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+code { color: #18395b; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f2f5f8; border-left: 3px solid #4d86b5; padding: 3mm 4mm; margin: 2mm 0 4mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.8pt; }
+th, td { border: 1px solid #cbd5df; padding: 2mm 2.4mm; vertical-align: top; }
+th { background: #e8f0f7; color: #173c60; text-align: left; }
+tr { break-inside: avoid; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.cover .eyebrow { color: #4a789e; text-transform: uppercase; letter-spacing: 2px; font-size: 10pt; font-weight: 700; }
+.cover .subtitle { font-size: 15pt; color: #42566c; max-width: 150mm; }
+.cover .meta { margin-top: 20mm; color: #5e6d7e; }
+.callout { border: 1px solid #dfbf67; background: #fff8df; padding: 3mm 4mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.note { border-left: 3px solid #3c8b73; background: #eef8f3; padding: 2.5mm 4mm; margin: 3mm 0; }
+.danger { border-left: 3px solid #b74646; background: #fff0ef; padding: 2.5mm 4mm; margin: 3mm 0; }
+.small { color: #586777; font-size: 8.5pt; }
+.tag { display: inline-block; border-radius: 3px; padding: 1px 5px; background: #e8f0f7; color: #17456f; font-size: 8pt; }
+.page { page-break-before: always; }
+.keep { break-inside: avoid; }
+.diagram { font: 8.5pt/1.35 Consolas, monospace; background: #f2f5f8; border: 1px solid #d6dee6; padding: 4mm; white-space: pre-wrap; }
+a { color: #15598a; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="eyebrow">Loyiha qo'llanmasi</div>
+  <h1>E-Stat ekotizimi</h1>
+  <div class="subtitle">Loyihalar vazifasi, o'zaro bog'liqligi, sozlash, ishga tushirish va kundalik ishlash</div>
+  <div class="meta">
+    <p><strong>Qamrov:</strong> estat-gateway, estat-core, estat-auth, estat-inspector-service, estat-admin, estat-monitoring va report_check_api</p>
+    <p><strong>Tekshirilgan ishchi papka:</strong> <code>D:\loyihalar</code></p>
+    <p><strong>Hujjat sanasi:</strong> 2026-yil 12-dekabr</p>
+    <p class="small">Hujjat repolardagi README, Compose, Dockerfile, settings, API va .env.example fayllari asosida tayyorlandi. Haqiqiy .env fayllari va maxfiy qiymatlar o'qilmadi yoki hujjatga kiritilmadi.</p>
+  </div>
+</section>
+
+<h2>Mundarija</h2>
+<ol>
+  <li><a href="#summary">Qisqacha mazmun va loyiha ro'yxati</a></li>
+  <li><a href="#architecture">Arxitektura va xizmatlar orasidagi oqim</a></li>
+  <li><a href="#projects">Har bir loyihaning vazifasi</a></li>
+  <li><a href="#contracts">Umumiy shartnomalar va ma'lumotlar egaligi</a></li>
+  <li><a href="#ports">Portlar, URL va health tekshiruvlari</a></li>
+  <li><a href="#prereq">Ishga tushirishdan oldingi talablar</a></li>
+  <li><a href="#startup">Windows / PowerShell orqali to'liq ishga tushirish</a></li>
+  <li><a href="#local">Lokal ishlab chiqish, shu jumladan SQLite</a></li>
+  <li><a href="#operate">Kundalik boshqaruv, test va to'xtatish</a></li>
+  <li><a href="#env">Muhit o'zgaruvchilari va maxfiy ma'lumotlar</a></li>
+  <li><a href="#troubleshoot">Muammolarni aniqlash</a></li>
+  <li><a href="#sources">Ko'rib chiqilgan manbalar</a></li>
+</ol>
+
+<section id="summary" class="page">
+<h2>1. Qisqacha mazmun va loyiha ro'yxati</h2>
+<p>Bu repolar bitta tizimning alohida mas'uliyatli qismlari. Gateway brauzer va mijozlardan trafik qabul qiladi; core asosiy statistika/API va tashkilot biznes ma'lumotlarini boshqaradi; auth identifikatsiya hamda tokenlarni beradi; inspector inspektor profili va vakolatlarini taqdim etadi; admin servis ma'lumotlarini boshqarish uchun ichki panel; monitoring tizim holatini kuzatadi. <code>report_check_api</code> esa statistik hisobot katagini shart bo'yicha tekshiradigan alohida, faqat o'qiydigan API.</p>
+
+<table>
+<thead><tr><th>Loyiha</th><th>Asosiy vazifa</th><th>Asosiy texnologiya</th><th>Ma'lumot / tashqi tayanch</th></tr></thead>
+<tbody>
+<tr><td><code>estat-gateway</code></td><td>Yagona HTTP(S) kirish nuqtasi, URL prefikslarini servislar va frontendga yo'naltirish</td><td>Nginx, Docker Compose</td><td>Umumiy Docker tarmog'i <code>estat_shared_net</code></td></tr>
+<tr><td><code>estat-core</code></td><td>Asosiy API: ma'lumotnomalar, formalar, tashkilotlar, hisobotlar, fayllar</td><td>FastAPI, SQLAlchemy async, Alembic, gRPC</td><td>Core PostgreSQL, PgBouncer, Redis, MinIO; auth va inspector gRPC</td></tr>
+<tr><td><code>estat-auth</code></td><td>Login, foydalanuvchilar, JWT, refresh session, TOTP</td><td>FastAPI, SQLAlchemy async, Alembic, gRPC</td><td>Auth PostgreSQL, Redis; JWT private key shu servisda</td></tr>
+<tr><td><code>estat-inspector-service</code></td><td>Inspektor profili, bo'limi va hudud/forma vakolatlari</td><td>FastAPI, SQLAlchemy async, Alembic, gRPC</td><td>Inspector PostgreSQL; auth public JWT key va core gRPC mijozlari</td></tr>
+<tr><td><code>estat-admin</code></td><td>Django/Jazzmin asosidagi ichki boshqaruv paneli</td><td>Django</td><td>Production'da core/auth/inspector DB; host dev'da SQLite faqat Django jadvallari uchun</td></tr>
+<tr><td><code>estat-monitoring</code></td><td>Metrika, health, konteyner, DB va Redis kuzatuvi; ogohlantirish</td><td>Prometheus, Grafana, Alertmanager, exporter'lar</td><td>Gateway va servislarning Docker tarmoqlari</td></tr>
+<tr><td><code>report_check_api</code></td><td>Hisobotdagi qiymat berilgan shartni bajargan-bajarmaganini tekshiradi; qiymatning o'zini qaytarmaydi</td><td>FastAPI, psycopg2, Redis</td><td>estat PostgreSQL'ga faqat o'qish; API token/IP allowlist</td></tr>
+</tbody></table>
+
+<div class="callout"><strong>Joriy workspace bo'yicha muhim to'siqlar:</strong> ko'rilgan loyihalar yonida <code>estat-common</code> va <code>estat-protos</code> papkalari mavjud emas. Core, auth va inspector Docker build'lari <code>../estat-common</code> hamda <code>../estat-protos</code> build context'larini; admin esa <code>../estat-protos</code> ni kutadi. Bundan tashqari, core Compose <code>dump.sql</code> faylini mount qiladi, lekin bu fayl joriy checkout'da yo'q. To'liq stack'ni ishga tushirishdan oldin uchala holatni tekshiring.</div>
+
+<p>Demak ko'rinib turgan 7 loyiha hujjatga kiritildi, lekin ularning build-time umumiy kutubxona/kontrakt manbalari bu ishchi papkada yo'q. Ularning clone URL'i, versiyasi yoki maxfiy qiymatlarini taxmin qilmang; loyiha egasidan oling.</p>
+</section>
+
+<section id="architecture" class="page">
+<h2>2. Arxitektura va xizmatlar orasidagi oqim</h2>
+<div class="diagram">Brauzer / mobil / frontend
+        |
+        v
+estat-gateway (Nginx, umumiy kirish nuqtasi)
+  | /auth      -> estat-auth HTTP
+  | /core      -> estat-core HTTP + WebSocket
+  | /inspector -> estat-inspector-service HTTP
+  | /admin     -> estat-admin (Django)
+  | /grafana   -> estat-monitoring Grafana
+  | /          -> frontend statik fayllari
+        |
+  estat_shared_net
+        |
+  +-- estat-core ---- core PostgreSQL/PgBouncer, Redis, MinIO
+  |       |  gRPC -> estat-auth (GetUsers/VerifyToken kabi)
+  |       +-- gRPC -> inspector-service (inspektor ma'lumoti)
+  +-- estat-auth ---- auth PostgreSQL, Redis, JWT imzolash, gRPC server
+  +-- inspector ----- inspector PostgreSQL, auth JWT public key, gRPC server
+  +-- estat-admin --- core/auth/inspector PostgreSQL + auth gRPC
+  +-- monitoring ---- HTTP/TCP probes, metrics va exporters
+
+report_check_api -- alohida API --> estat PostgreSQL (read-only)
+       |                 |
+       +-- Redis rate limit / audit log
+       +-- host port 8787; joriy gateway Compose'da route yo'q</div>
+
+<h3>Token, gRPC, DB va fayl saqlash oqimi</h3>
+<ul>
+  <li><strong>JWT:</strong> estat-auth EdDSA/Ed25519 private key bilan access token imzolaydi. Core va inspector tokenni faqat auth bergan public key orqali tekshiradi. Private key boshqa servislarga ko'chirilmaydi.</li>
+  <li><strong>Session:</strong> Refresh session Redis'da saqlanadi. Parol yoki rol o'zgarganda, logout qilinganda yoki admin foydalanuvchini bloklaganda auth gRPC <code>RevokeSessions</code> orqali refresh session bekor qilinadi. Access token muddati tugaguncha (odatda 15 daqiqa) yaroqli qolishi mumkin.</li>
+  <li><strong>gRPC:</strong> Core auth va inspectordan foydalanuvchi/inspektor ma'lumotini oladi. Admin auth'ning <code>RevokeSessions</code> RPC metodini chaqiradi. Har bir mijoz <code>x-api-key</code> metadata yuboradi.</li>
+  <li><strong>Ma'lumotlar bazasi:</strong> Core, auth va inspector alohida PostgreSQL bazalarini va migratsiyalarini boshqaradi. Production'da admin uchala bazaga ulanadi.</li>
+  <li><strong>Fayl saqlash:</strong> Core fayl va rasmlarni MinIO'ga saqlab, muddati cheklangan URL yaratadi.</li>
+</ul>
+
+<h3>Ishga tushishdagi bog'liqliklar</h3>
+<ol>
+  <li>Gateway birinchi ishga tushib, <code>estat_shared_net</code> tarmog'ini yaratadi.</li>
+  <li>Core, auth va inspector shu umumiy tarmoqqa ulanadi. Ularni ishga tushirishda qat'iy ketma-ketlik yo'q; qolgan servislar tayyor bo'lguncha ayrim API/gRPC chaqiruvlari vaqtincha xato berishi mumkin.</li>
+  <li>Admin'ni bazalar va auth gRPC ishga tushgandan keyin yoqing.</li>
+  <li>Monitoring'ni gateway, core, auth, inspector va admin tarmoqlari mavjud bo'lgandan keyin ishga tushiring.</li>
+  <li>Report-check alohida Compose'dan foydalanadi; source DB va Redis ulanishi tayyor bo'lganda alohida ishga tushiriladi.</li>
+</ol>
+</section>
+
+<section id="projects" class="page">
+<h2>3. Har bir loyihaning vazifasi</h2>
+
+<h3>3.1 estat-gateway</h3>
+<p>Nginx barcha HTTP so'rovlari uchun yagona kirish nuqtasidir. Local Compose frontend fayllari va health endpoint'ni beradi hamda shared network yaratadi. U <code>/auth</code>, <code>/core</code>, <code>/inspector</code>, <code>/admin</code>, <code>/grafana</code> yo'llarini va fayllar domenini sozlaydi. Host header hamda TLS/domen siyosati gateway'da boshqariladi. Core/auth/inspector yo'llarida prefiks kesilib, <code>X-Forwarded-Prefix</code> uzatiladi.</p>
+<p><strong>Local:</strong> <code>docker-compose.local.yml</code>, odatiy host port 80. Port band bo'lsa <code>.env</code> faylida <code>NGINX_PORT=8088</code> belgilang. Dev/production Compose HTTPS va Certbot'ni qo'shadi. Gateway upstream servislar tayyor bo'lishidan oldin ham ishga tushishi mumkin; tayyor bo'lmagan upstream vaqtincha 502 qaytaradi.</p>
+
+<h3>3.2 estat-core</h3>
+<p>Asosiy biznes API. App'lar: <code>common</code>, <code>references</code>, <code>forms</code>, <code>organizations</code>, <code>reports</code>. SOATO/hudud, davr, soha, hisobot tuzilmasi, tashkilot/a'zolik, hisobot va fayl oqimlarini qamrab oladi. Core JWT chiqarmaydi, auth public key'i bilan tekshiradi; auth va inspector bilan gRPC orqali bog'lanadi.</p>
+<p>Core PostgreSQL migratsiyalari Alembic orqali app branch'lariga ajratilgan. Docker entrypoint <code>alembic upgrade heads</code> dan so'ng supervisord'ni ishga tushiradi. Ilova PgBouncer transaction mode orqali ishlaydi, DDL migratsiyalari esa PgBouncer'ni chetlab asosiy Postgres'ga ulanadi. Compose Redis, MinIO va <code>minio-init</code> xizmatlarini ham ishga tushiradi.</p>
+
+<h3>3.3 estat-auth</h3>
+<p>Login, foydalanuvchilar, access/refresh JWT, parol, TOTP va sessiya boshqaruvi. App'lar: <code>common</code>, <code>users</code>. Refresh token bir marta ishlatiladi va Redis sessiyasi orqali bekor qilinadi. Core, inspector va admin mijozlariga foydalanuvchi/token/sessiya gRPC amallarini taqdim etadi.</p>
+<p>Auth o'z PostgreSQL va Redis bazalaridan foydalanadi. Docker startup paytida Alembic migratsiyasini, <code>python cli.py create-admin</code> buyrug'ini, keyin HTTP va gRPC serverlarini ishga tushiradi. <code>JWT_PRIVATE_KEY</code> faqat auth'da saqlanadi. Token muddati: access — 15 daqiqa, refresh — 7 kun.</p>
+<p>Asosiy HTTP endpoint'lar: <code>POST /auth/login/</code>, <code>/auth/refresh/</code>, <code>/auth/logout/</code>, <code>/auth/logout-all/</code>; joriy foydalanuvchi uchun <code>/users/me/</code>; admin API uchun <code>/users/</code>, <code>/users/{id}/</code>, <code>/users/{id}/set-password/</code>. Health: <code>/api/v1/common/health/</code>.</p>
+
+<h3>3.4 estat-inspector-service</h3>
+<p>Inspektor profili, bo'limi, soha/forma/hudud bo'yicha scope. App'lar: <code>common</code>, <code>inspectors</code>. Auth chiqargan JWT'ni public key bilan tekshiradi, o'zi token bermaydi. Core inspektor ma'lumotini gRPC orqali so'raydi. Docker startup Alembic migratsiyasidan so'ng HTTP va gRPC jarayonlarini ishga tushiradi.</p>
+<p>HTTP endpoint'lar: <code>/inspectors/me/</code>, admin uchun <code>/inspectors/</code>, <code>/inspectors/departments/</code>; health <code>/api/v1/common/health/</code>.</p>
+
+<h3>3.5 estat-admin</h3>
+<p>Django/Jazzmin admin panel o'z biznes bazasiga ega emas. Production'da Django auth/session/admin log jadvallari core bazasiga; <code>users</code> auth bazasiga, inspector ma'lumotlari esa inspector bazasiga yo'naltiriladi. Xizmat jadvallari <code>managed=False</code> bo'lgani uchun admin ularning schema migratsiyasini bajarmaydi.</p>
+<p>Host development'da <code>manage.py</code> standart bo'yicha <code>config.settings.develop</code> sozlamasini tanlab, Django ichki jadvallarini SQLite'dagi <code>app/local.sqlite3</code> faylida saqlaydi. SQLite boshqa servis jadvallari/ma'lumotlarini taqlid qilmaydi. Production Docker esa <code>DJANGO_SETTINGS_MODULE=config.settings.production</code> ni aniq belgilaydi.</p>
+<div class="callout">Joriy checkout'da estat-protos manbasi va generatsiya qilingan stub yo'q. Admin moduli stub bo'lmasa ham sahifani ishga tushiradi, ammo foydalanuvchi sessiyasini revoke qilish bajarilmaydi va ogohlantirish chiqadi. Haqiqiy revoke uchun proto manbasi hamda generatsiya qilingan stub kerak.</div>
+
+<h3>3.6 estat-monitoring</h3>
+<p>Prometheus metrikalarni yig'adi; Grafana dashboard ko'rsatadi; Alertmanager ogohlantirishlarni yuboradi. Blackbox exporter, cAdvisor va Nginx/Postgres/Redis exporter'lari ishlatiladi. HTTP health gateway orqali, gRPC/PgBouncer TCP orqali; core/auth/inspector <code>:9100/metrics</code> va MinIO cluster metrikalari kuzatiladi. Telegram xabarlari ixtiyoriy.</p>
+<p>Tashqi Docker tarmoqlariga ulanadi, shuning uchun oxirida ishga tushiriladi. Prometheus/Grafana ma'lumotlari external volume'da saqlanadi; <code>docker compose down -v</code> bilan o'chirmang.</p>
+
+<h3>3.7 report_check_api</h3>
+<p>Mustaqil FastAPI xizmati. <code>POST /api/v1/report/check</code> so'rovidagi INN, forma, yil, davr, bo'lim, satr/ustun va shart asosida estat DB'dan tasdiqlangan hisobot katagini topib, boolean natija beradi. Katakning haqiqiy qiymati javobga ham, logga ham yozilmaydi. Faqat o'qish huquqli DB foydalanuvchisi, API token, IP allowlist, rate limit va audit log ishlatiladi.</p>
+<p>Docker Compose API'ni hostning <code>127.0.0.1:8787</code> portida va Redis'ni ishga tushiradi. Joriy Compose'da gateway route ko'rinmaydi; production'da alohida Nginx route/ingress kerak. <code>DATABASE_URL</code> namunasi <code>host.docker.internal:5432</code> manzilidan foydalanadi, ammo core Compose DB'ni host 5432 portiga chiqarmaydi. DB tarmog'i/tunnel/host portini DBA yoki operator bilan kelishib, faqat read-only user ishlating.</p>
+</section>
+
+<section id="contracts" class="page">
+<h2>4. Umumiy shartnomalar va ma'lumotlar egaligi</h2>
+<table>
+<thead><tr><th>Ma'lumot yoki shartnoma</th><th>Egasi</th><th>Iste'molchilar / qoida</th></tr></thead>
+<tbody>
+<tr><td>Core biznes jadvallari: tashkilot, shakl, ma'lumotnoma, hisobot</td><td>estat-core Alembic</td><td>Core API; admin mavjud schema'ga ulanadi; report-check faqat o'qiydi</td></tr>
+<tr><td>Users, password hash, identities, TOTP, login attempts</td><td>estat-auth Alembic</td><td>Auth API/gRPC; admin foydalanuvchilarni boshqarish so'rovlarini auth DB'ga yo'naltiradi</td></tr>
+<tr><td>Inspector, department, scope</td><td>estat-inspector-service Alembic</td><td>Inspector API/gRPC; core avtorizatsiyasi va admin boshqaruvida ishlatiladi</td></tr>
+<tr><td>Django admin user/group/session/contenttypes/log</td><td>estat-admin Django migrations</td><td>Production: core default DB; development: SQLite</td></tr>
+<tr><td>JWT EdDSA keypair</td><td>estat-auth egasi</td><td>Private faqat auth'da; public key core va inspector .env fayllarida</td></tr>
+<tr><td>gRPC protobuf contract</td><td><code>estat-protos</code> kutilayotgan sibling repo</td><td>Core/auth/inspector/admin build va code generation uchun. Barcha servislar bir xil contract versiyasidan foydalanishi kerak.</td></tr>
+<tr><td>Common Python library</td><td><code>estat-common</code> kutilayotgan sibling repo</td><td>Core/auth/inspector'dagi umumiy JWT, middleware va yordamchi kodlar</td></tr>
+</tbody></table>
+
+<h3>Umumiy sozlamalar qoidalari</h3>
+<ul>
+  <li>Auth'dagi <code>GRPC_API_KEYS</code> ro'yxatida har bir mijoz uchun alohida key bo'ladi. Core/inspector/admin'dagi tegishli <code>*_GRPC_API_KEY</code> server ro'yxatidagi key bilan aynan mos bo'lishi kerak.</li>
+  <li>JWT private/public key'lari juft bo'lishi kerak. Key almashtirilganda eski tokenlar muddati tugaguncha tekshirilishi uchun eski public key vaqtincha <code>JWT_PREVIOUS_PUBLIC_KEYS</code> ga qo'shiladi.</li>
+  <li>DB nomi, foydalanuvchisi va paroli servis .env'i hamda DB huquqlariga mos bo'lsin. Monitoring exporter'lari uchun ham kerakli DB huquqlarini bering.</li>
+  <li>Core/auth/inspector modelini o'zgartirganda migratsiyani schema egasi bo'lgan repo'da yarating. Admin'dagi <code>managed=False</code> modelini schema bilan moslang; service jadvallariga admin'dan migratsiya qilmang.</li>
+</ul>
+</section>
+
+<section id="ports" class="page">
+<h2>5. Portlar, URL va health tekshiruvlari</h2>
+<table>
+<thead><tr><th>Loyiha</th><th>Host port</th><th>URL / ichki port</th><th>Health va tekshiruv</th></tr></thead>
+<tbody>
+<tr><td>Gateway</td><td>80 (yoki <code>NGINX_PORT</code>, masalan 8088)</td><td><code>http://localhost/</code></td><td><code>/health</code>; Compose healthcheck</td></tr>
+<tr><td>Core</td><td>HTTP 8051; gRPC 15052; Redis 6380; MinIO 9000/9001</td><td>Docker HTTP 8000, gRPC 50051, metrics 9100, PgBouncer 6432</td><td><code>/core/api/v1/common/health/</code> yoki <code>http://127.0.0.1:8051/api/v1/common/health/</code></td></tr>
+<tr><td>Auth</td><td>HTTP 8061; gRPC 15053; Postgres 5443; Redis 6381</td><td>Docker HTTP 8000, gRPC 50051, metrics 9100</td><td><code>/auth/api/v1/common/health/</code> yoki <code>http://127.0.0.1:8061/api/v1/common/health/</code></td></tr>
+<tr><td>Inspector</td><td>HTTP 8071; gRPC 15054; Postgres 5444</td><td>Docker HTTP 8000, gRPC 50051, metrics 9100</td><td><code>/inspector/api/v1/common/health/</code> yoki <code>http://127.0.0.1:8071/api/v1/common/health/</code></td></tr>
+<tr><td>Admin</td><td>HTTP 8081</td><td>Docker HTTP 8000</td><td><code>http://localhost/admin/</code>; health <code>/health/</code></td></tr>
+<tr><td>Monitoring</td><td>Prometheus 9090; Alertmanager 9093</td><td>Grafana gateway orqali <code>/grafana/</code></td><td><code>http://localhost:9090</code>, <code>http://localhost:9093</code></td></tr>
+<tr><td>Report check</td><td>HTTP 8787</td><td><code>/api/v1/report/check</code></td><td><code>/api/v1/health</code>; ruxsat etilsa <code>/docs</code></td></tr>
+</tbody></table>
+<p>Gateway odatiy porti 80. Port band bo'lsa 8088 belgilang va URL'larga portni qo'shing. Compose host portlarining aksariyati <code>127.0.0.1</code> ga bog'langan, ya'ni tashqi tarmoqdan bevosita ochilmaydi. Firewall va reverse proxy qoidalarini baribir alohida tekshiring.</p>
+<p>FastAPI health endpoint'lari faqat process mavjudligini emas, DB/Redis ulanishini ham tekshiradi va <code>200</code> yoki <code>503</code> qaytaradi. Gateway URL prefiksini qo'shadi; host portga bevosita borganda prefiks bo'lmaydi.</p>
+</section>
+
+<section id="prereq" class="page">
+<h2>6. Ishga tushirishdan oldingi talablar</h2>
+<ol>
+  <li><strong>Docker Desktop va Docker Compose v2</strong> ishlayotgan bo'lsin. PowerShell'da <code>docker version</code> va <code>docker compose version</code> bilan tekshiring.</li>
+  <li>Repo'lar Windows'da <code>D:\loyihalar</code> ichida sibling joylashgan. Build context kutadigan <code>estat-common</code> va <code>estat-protos</code> source repolarini shu darajaga qo'shish kerak. Ular hozirgi workspace'da yo'q.</li>
+  <li>Har bir servis uchun <code>.env.example</code> dan <code>.env</code> yarating va haqiqiy qiymatlarni lokalda kiriting. Mavjud .env faylini ustidan ko'chirmang.</li>
+  <li>Gateway local Compose shared network yaratadi. Boshqa Compose'larda bu tarmoq <code>external</code> deb belgilangan; gateway yoqilmagan bo'lsa "network not found" chiqishi mumkin.</li>
+  <li>Auth JWT key'lari, gRPC client key'lari, DB/Redis parollari, MinIO credentials, Django <code>SECRET_KEY</code> va Grafana parolini misol qiymat emas, kuchli haqiqiy qiymatlar bilan sozlang.</li>
+  <li>Core Compose <code>./dump.sql</code> ni Postgres init papkasiga mount qiladi, lekin bu fayl joriy checkout'da topilmadi. Agar lokal baza init dump talab qilsa, dump'ni DB egasidan oling; fayl kerak bo'lmasa, Compose mountini egasi bilan kelishib tuzating. Core, MinIO va monitoring volume nomlari mavjud ma'lumotni saqlash uchun ataylab belgilangan.</li>
+</ol>
+<div class="danger"><strong>Maxfiy ma'lumot:</strong> haqiqiy .env, private key, DB paroli, API token yoki INN'ni hujjat, issue/chat yoki commit'ga qo'shmang. .env fayllarini repository'ga commit qilmang.</div>
+</section>
+
+<section id="startup" class="page">
+<h2>7. Windows / PowerShell orqali to'liq ishga tushirish</h2>
+<p>Quyidagi tartib local Compose uchun tavsiya etiladi. Har bir repo'da <code>.env.example</code> dan <code>.env</code> ni faqat bir marta yarating va o'z qiymatlaringizni kiriting. Buyruqlarni tegishli repo root papkasida bajaring.</p>
+
+<h3>7.1 Gateway — birinchi, shared network yaratadi</h3>
+<pre>Set-Location D:\loyihalar\estat-gateway
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Port 80 band bo'lsa .env ichida NGINX_PORT=8088 qiling
+docker compose -f docker-compose.local.yml up -d --build</pre>
+
+<h3>7.2 Core — asosiy API, DB, Redis, MinIO</h3>
+<pre>Set-Location D:\loyihalar\estat-core
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# DB_PASSWORD, JWT_PUBLIC_KEY, gRPC key, Redis/MinIO qiymatlarini kiriting
+docker compose up -d --build</pre>
+
+<h3>7.3 Auth — foydalanuvchi, JWT va session</h3>
+<pre>Set-Location D:\loyihalar\estat-auth
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# JWT_PRIVATE_KEY, JWT_REFRESH_SECRET_KEY, GRPC_API_KEYS va DB/Redis qiymatlarini kiriting
+docker compose up -d --build</pre>
+<p>Auth public key'ini <code>estat-core</code> va <code>estat-inspector-service</code> loyihalaridagi <code>JWT_PUBLIC_KEY</code> bilan moslang. Core/inspector/admin gRPC mijozlarining key'larini auth'dagi <code>GRPC_API_KEYS</code> ro'yxatiga alohida kiriting.</p>
+
+<h3>7.4 Inspector — profil, bo'lim va scope</h3>
+<pre>Set-Location D:\loyihalar\estat-inspector-service
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# JWT_PUBLIC_KEY, o'z GRPC_API_KEYS va DB_PASSWORD ni kiriting
+docker compose up -d --build</pre>
+
+<h3>7.5 Admin — eng oxirida</h3>
+<pre>Set-Location D:\loyihalar\estat-admin
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# SECRET_KEY, CORE_DB_*, AUTH_DB_*, INSPECTOR_DB_* va AUTH_GRPC_* ni kiriting
+docker compose up -d --build</pre>
+
+<h3>7.6 Monitoring — tarmoqlar va servislar tayyor bo'lgach</h3>
+<pre>Set-Location D:\loyihalar\estat-monitoring
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Grafana paroli va core/auth/inspector DB/Redis exporter huquqlarini kiriting
+docker compose up -d</pre>
+
+<h3>7.7 Report check — mustaqil, source DB ulanishi kerak</h3>
+<pre>Set-Location D:\loyihalar\report_check_api
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# DATABASE_URL (faqat o'qish), PII_ENCRYPTION_KEY, API_TOKENS, ALLOWED_IPS va Redis'ni sozlang
+docker compose up -d --build</pre>
+<p>Report-check'dagi <code>PII_ENCRYPTION_KEY</code> estat tizimining shifrlash kaliti bilan aynan bir xil bo'lishi shart. DB'ga Compose network, SSH tunnel yoki alohida host port orqali xavfsiz ulanishni sozlamasdan servisni ishga tushirsangiz, health <code>503</code> qaytarishi mumkin.</p>
+
+<h3>URL'larni tekshirish</h3>
+<ul>
+  <li>Gateway: <code>http://localhost/health</code> (yoki <code>http://localhost:8088/health</code>).</li>
+  <li>API'lar: <code>/auth/api/v1/common/health/</code>, <code>/core/api/v1/common/health/</code>, <code>/inspector/api/v1/common/health/</code>.</li>
+  <li>Admin: <code>/admin/</code>; Grafana: <code>/grafana/</code>; report-check: <code>http://127.0.0.1:8787/api/v1/health</code>.</li>
+</ul>
+</section>
+
+<section id="local" class="page">
+<h2>8. Lokal ishlab chiqish, shu jumladan SQLite</h2>
+
+<h3>Admin'ni SQLite bilan</h3>
+<p><code>estat-admin/app/manage.py</code> muhit alohida ko'rsatilmaganda <code>config.settings.develop</code> va SQLite'ni tanlaydi. Production Docker image esa <code>config.settings.production</code> qiymatini environment orqali beradi.</p>
+<pre>Set-Location D:\loyihalar\estat-admin
+# .env faylida Django SECRET_KEY bo'lsin
+python .\app\manage.py migrate
+python .\app\manage.py createsuperuser
+python .\app\manage.py runserver</pre>
+<p>SQLite fayl: <code>app/local.sqlite3</code>. Django'ning auth/admin/session/contenttypes jadvallari ishlaydi. Core/auth/inspector'ning <code>managed=False</code> jadvallari yo'q; ulardagi ma'lumot va amallar uchun servislarning haqiqiy PostgreSQL bazalari kerak.</p>
+<p>PowerShell muhitida <code>DJANGO_SETTINGS_MODULE=config.settings.production</code> avvaldan o'rnatilgan bo'lsa, development sozlamasini aniq tanlang: <code>$env:DJANGO_SETTINGS_MODULE="config.settings.develop"</code>.</p>
+
+<h3>FastAPI servislarini lokal kod bilan rivojlantirish</h3>
+<ul>
+  <li><strong>Auth:</strong> README avval <code>docker compose up -d db redis</code>, keyin dev requirements va <code>../estat-common</code> o'rnatish, <code>inv protoc</code> hamda <code>inv migrate</code> bajarib, <code>app</code> ichidan <code>uvicorn "main:app" --factory --reload --port 8061</code> ishga tushirishni ko'rsatadi.</li>
+  <li><strong>Inspector:</strong> README dev requirements va <code>../estat-common</code> o'rnatishni hamda ishlayotgan servisda testlarni bajarishni ko'rsatadi. Host DB porti odatda 5444; to'liq servis uchun Docker Compose tavsiya qilinadi.</li>
+  <li><strong>Core:</strong> Postgres, Redis, MinIO, auth/inspector gRPC va umumiy kutubxonani talab qiladi. Migratsiya <code>inv migrate</code>, proto generatsiyasi <code>inv protoc</code>. Root README'da host dev to'liq hujjatlashtirilmagan, shu sabab Docker Compose asosiy usul hisoblanadi.</li>
+  <li><strong>Report check:</strong> <code>python -m venv venv</code>, <code>venv\Scripts\pip install -r requirements-dev.txt</code>, <code>venv\Scripts\python -m pytest -q</code>, keyin <code>venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8787</code>. Python 3.10+; Python 3.9 uchun <code>requirements-py39.txt</code>.</li>
+</ul>
+<div class="note"><strong>SQLite chegarasi:</strong> SQLite faqat admin UI va Django migratsiyalarini lokalda ishga tushirish uchun. U PostgreSQL DB/schema, PgBouncer, auth Redis sessiyalari, gRPC yoki hisobot ma'lumotlarini almashtirmaydi.</div>
+</section>
+
+<section id="operate" class="page">
+<h2>9. Kundalik boshqaruv, test va to'xtatish</h2>
+<h3>Holat va loglarni ko'rish</h3>
+<pre># Joriy repo ichida:
+docker compose ps
+docker compose logs -f app
+docker compose logs --tail 200 app</pre>
+<p>Gateway uchun Compose faylini ko'rsating: <code>docker compose -f docker-compose.local.yml ps</code> yoki <code>logs -f nginx</code>. Har bir servisning <code>.env</code>, container name va host portini tekshiring. Invoke o'rnatilgan bo'lsa gateway'da <code>inv server-status</code> yordamchi buyrug'i ham mavjud.</p>
+
+<h3>Testlar</h3>
+<ul>
+  <li><code>estat-auth</code>: <code>pytest tests</code>; unit test'lardan tashqari ishlayotgan <code>127.0.0.1:8061</code> servisiga smoke test bor.</li>
+  <li><code>estat-inspector-service</code>: <code>pytest tests</code>; <code>127.0.0.1:8071</code> servisi ishlayotgan bo'lishi kerak.</li>
+  <li><code>estat-gateway</code>: <code>pytest tests</code>; gateway orqali auth → core/inspector oqimini tekshiradi.</li>
+  <li><code>report_check_api</code>: dev requirements o'rnatilgach <code>python -m pytest -q</code>.</li>
+  <li><code>estat-admin</code>: SQLite uchun <code>python .\app\manage.py check</code>; service DB aloqalarini tekshirish uchun production DB credentials kerak.</li>
+</ul>
+
+<h3>To'xtatish va ma'lumotlarni saqlash</h3>
+<p>Har bir repo root'ida <code>docker compose down</code> (gateway uchun local Compose faylini ko'rsating) bajaring. Faqat container'larni to'xtatish uchun <code>docker compose stop</code>. Backup bo'lmasa DB, MinIO yoki monitoring ma'lumotlarini o'chiruvchi <code>docker compose down -v</code> buyrug'ini ishlatmang.</p>
+<p>To'liq to'xtatish tartibi: monitoring/report-check, admin, inspector, auth, core, oxirida gateway. Qayta ishga tushirish: gateway → core/auth/inspector → admin → monitoring.</p>
+</section>
+
+<section id="env" class="page">
+<h2>10. Muhit o'zgaruvchilari va maxfiy ma'lumotlar</h2>
+<p>Quyida faqat o'zgaruvchi nomlari va toifalari keltirilgan; haqiqiy maxfiy qiymatlar yozilmagan. Batafsil sozlamalar uchun tegishli repo'dagi <code>.env.example</code> ni ko'ring.</p>
+<table>
+<thead><tr><th>Repo</th><th>Asosiy sozlama guruhlari</th></tr></thead>
+<tbody>
+<tr><td>gateway</td><td><code>DOCKER_COMPOSE_FILE</code>, <code>SHARED_NETWORK</code>, <code>NGINX_PORT</code>, <code>ALLOWED_HOSTS</code>, domenlar, auth/core/inspector/admin/Grafana/MinIO upstream host/port, <code>FRONTEND_DIST</code></td></tr>
+<tr><td>core</td><td><code>DB_*</code>, <code>MIGRATION_DB_*</code>, <code>JWT_PUBLIC_KEY(_FILE)</code>, <code>AUTH_GRPC_*</code>, <code>INSPECTOR_GRPC_*</code>, <code>GRPC_API_KEYS</code>, <code>REDIS_URL</code>, <code>MINIO_*</code>, <code>METRICS_PORT</code></td></tr>
+<tr><td>auth</td><td><code>DB_*</code>, <code>REDIS_*</code>, <code>JWT_PRIVATE_KEY(_FILE)</code>, <code>JWT_REFRESH_SECRET_KEY</code>, <code>JWT_PREVIOUS_PUBLIC_KEYS</code>, <code>GRPC_API_KEYS</code>, <code>TOTP_ENCRYPTION_KEY</code>, <code>ADMIN_*</code>, <code>LOGIN_*</code>, <code>REGISTRATION_ENABLED</code></td></tr>
+<tr><td>inspector</td><td><code>DB_*</code>, <code>JWT_PUBLIC_KEY(_FILE)</code>, <code>JWT_PREVIOUS_PUBLIC_KEYS</code>, <code>GRPC_API_KEYS</code>, <code>METRICS_PORT</code></td></tr>
+<tr><td>admin</td><td><code>SECRET_KEY</code>, <code>CORE_DB_*</code>, <code>AUTH_DB_*</code>, <code>INSPECTOR_DB_*</code>, <code>AUTH_GRPC_*</code>, <code>DJANGO_SUPERUSER_*</code>, <code>ALLOWED_HOSTS</code>, <code>CSRF_TRUSTED_ORIGINS</code>, <code>SECURE_COOKIES</code></td></tr>
+<tr><td>monitoring</td><td><code>SHARED_NETWORK</code>, <code>GATEWAY_HOST</code>, <code>PROMETHEUS_RETENTION</code>, <code>GRAFANA_*</code>, <code>TELEGRAM_*</code>, <code>CORE_DB_*</code>, <code>AUTH_DB_*</code>, <code>INSPECTOR_DB_*</code>, core/auth Redis password</td></tr>
+<tr><td>report_check_api</td><td><code>DATABASE_URL</code>, <code>LOG_DATABASE_URL</code>, <code>PII_ENCRYPTION_KEY</code>, <code>API_TOKENS</code>, <code>ALLOWED_IPS</code>, <code>TRUSTED_PROXIES</code>, <code>REDIS_URL</code>, <code>RATE_LIMIT_PER_MINUTE</code>, <code>INDICATOR_LIMIT_PER_DAY</code>, <code>ACCEPTED_STATUSES</code>, <code>MAPPING_FILE</code></td></tr>
+</tbody></table>
+<p>Auth'dagi <code>JWT_REFRESH_SECRET_KEY</code> kamida 32 belgidan iborat. <code>JWT_PRIVATE_KEY</code> auth'da qoladi; public key'ni core/inspector ishlatadi. Report-check PII kaliti estat'dagi shifrlash kaliti bilan bir xil bo'lishi kerak. Telegram ixtiyoriy, Grafana paroli va DB exporter credentials esa kerak.</p>
+</section>
+
+<section id="troubleshoot" class="page">
+<h2>11. Muammolarni aniqlash</h2>
+<table>
+<thead><tr><th>Belgi / xato</th><th>Ehtimoliy sabab</th><th>Tekshiruv / yechim</th></tr></thead>
+<tbody>
+<tr><td><code>estat-common</code> yoki <code>estat-protos</code> build context topilmadi</td><td>Sibling shared repo yo'q, Compose qo'shimcha build context'ni topa olmaydi</td><td><code>D:\loyihalar\estat-common</code> va <code>D:\loyihalar\estat-protos</code> ni loyiha egasidan olib joylashtiring; Compose/Dockerfile path'larini tekshiring.</td></tr>
+<tr><td><code>ModuleNotFoundError: estat_protos</code></td><td>Python gRPC stub'i yo'q yoki generatsiya qilinmagan</td><td>Proto repo'ni qo'shib host dev'da tegishli <code>inv protoc</code>/generation qadamini bajaring; Docker build protobuf'ni image ichida yaratadi. Admin UI ishlashi mumkin, lekin stub bo'lmasa revoke bajarilmaydi.</td></tr>
+<tr><td><code>settings.DATABASES ... NAME or OPTIONS['service']</code></td><td>Django production settings bo'sh Postgres DB nomi bilan yuklangan</td><td>Host dev'da <code>DJANGO_SETTINGS_MODULE=config.settings.develop</code> ni tanlang yoki <code>manage.py</code> ning dev default'idan foydalaning. Docker production config ishlatadi; production'da har bir DB alias uchun env qiymatlarini kiriting.</td></tr>
+<tr><td>Compose: external network not found</td><td>Shared network yaratadigan gateway yoqilmagan</td><td>Avval gateway local Compose'ni yoqing, keyin boshqa servislarni ishga tushiring.</td></tr>
+<tr><td>Gateway 502</td><td>Upstream container ishga tushmagan yoki name/port/network mos emas</td><td><code>docker compose ps</code>, app loglari, upstream host/port env, shared network va servis health'ini tekshiring.</td></tr>
+<tr><td>FastAPI health <code>503 degraded</code></td><td>PostgreSQL yoki Redis ulanishi ishlamayapti</td><td>DB host Docker container nomi ekanini, network/credential/health, Redis URL/parol va migration holatini tekshiring.</td></tr>
+<tr><td>JWT 401</td><td>Public key private key bilan mos emas/eskirgan yoki token muddati tugagan</td><td>Auth keypair va core/inspector <code>JWT_PUBLIC_KEY</code> ni solishtiring; private key faqat auth'da qolsin.</td></tr>
+<tr><td>gRPC unauthenticated/permission denied</td><td><code>x-api-key</code> server ro'yxatiga mos emas</td><td>Client key auth/inspector serverining <code>GRPC_API_KEYS</code> ro'yxatida borligini va mijoz to'g'ri key yuborayotganini tekshiring.</td></tr>
+<tr><td>Admin login cookie saqlanmaydi</td><td>Local HTTP'da secure cookie yoqilgan</td><td>Host dev'da <code>config.settings.develop</code> ishlayotganini tekshiring; production'da HTTPS va secure cookie ishlating.</td></tr>
+<tr><td>Report-check 401/403/429/503</td><td>API token, IP allowlist, rate limit yoki DB ulanishi</td><td><code>API_TOKENS</code>, <code>ALLOWED_IPS</code>/<code>TRUSTED_PROXIES</code>, Redis, read-only DB URL/huquq va log faylini tekshiring.</td></tr>
+</tbody></table>
+
+<h3>Mapping bo'yicha ma'lum cheklov</h3>
+<p><code>report_check_api</code> README'sida 2026-yilgi 820-formaga "Korxona rekvizitlari" bo'limi qo'shilib, section tartibi bir pog'onaga siljigani qayd etilgan. <code>mapping.json</code> 2025 tuzilmasiga mos deb hujjatlashtirilgan; 2026 hisobotlarini tekshirishdan oldin mapping'ni yil bo'yicha yangilang va tasdiqlang.</p>
+<p>Production DB yoki volume'ni tekshirish uchun ma'lumotni o'chiruvchi buyruqlarni ishlatmang. Migratsiya, backup va rollback rejasini DB egasi bilan oldindan kelishing.</p>
+</section>
+
+<section id="sources" class="page">
+<h2>12. Ko'rib chiqilgan manbalar</h2>
+<p>Quyida asosiy yo'naltiruvchi fayllar ro'yxati. Jadval, route yoki migratsiya tafsiloti kerak bo'lsa, shu repo'dagi model, router, migration va konfiguratsiya fayllarini tekshiring.</p>
+<table>
+<thead><tr><th>Repo</th><th>Asosiy hujjat va konfiguratsiya</th></tr></thead>
+<tbody>
+<tr><td>estat-gateway</td><td><code>README.md</code>, <code>docs/ARCHITECTURE.md</code>, <code>.env.example</code>, <code>docker-compose.local.yml</code>, <code>docker-compose.dev.yml</code>, <code>docker-compose.prod.yml</code>, <code>tasks.py</code></td></tr>
+<tr><td>estat-core</td><td><code>docker-compose.yml</code>, <code>docker/Dockerfile</code>, <code>scripts/entrypoint.sh</code>, <code>app/main.py</code>, <code>app/config/settings.py</code>, <code>app/config/server.py</code>, <code>app/apps/README.md</code>, <code>app/apps/*/router.py</code>, <code>tasks.py</code>, <code>.env.example</code></td></tr>
+<tr><td>estat-auth</td><td><code>README.md</code>, <code>docker-compose.yml</code>, <code>docker/Dockerfile</code>, <code>scripts/entrypoint.sh</code>, <code>app/config/settings.py</code>, <code>app/apps/users/router.py</code>, <code>tasks.py</code>, <code>.env.example</code></td></tr>
+<tr><td>estat-inspector-service</td><td><code>README.md</code>, <code>docker-compose.yml</code>, <code>docker/Dockerfile</code>, <code>scripts/entrypoint.sh</code>, <code>app/config/settings.py</code>, <code>app/apps/inspectors/router.py</code>, <code>.env.example</code></td></tr>
+<tr><td>estat-admin</td><td><code>README.md</code>, <code>docker-compose.yml</code>, <code>docker/Dockerfile</code>, <code>app/config/settings/base.py</code>, <code>app/config/settings/develop.py</code>, <code>app/config/settings/production.py</code>, <code>app/config/routers.py</code>, <code>app/manage.py</code></td></tr>
+<tr><td>estat-monitoring</td><td><code>README.md</code>, <code>docker-compose.yml</code>, <code>prometheus/prometheus.yml</code>, <code>prometheus/alerts.yml</code>, <code>.env.example</code></td></tr>
+<tr><td>report_check_api</td><td><code>README.md</code>, <code>TEKSHIRISH.md</code>, <code>Dockerfile</code>, <code>docker-compose.yml</code>, <code>app/main.py</code>, <code>.env.example</code>, <code>mapping.json</code></td></tr>
+</tbody></table>
+<p class="small">Ushbu qo'llanma source snapshot'dagi sozlamalarni tavsiflaydi; bu barcha container'lar shu muhitda end-to-end ishga tushirilganini anglatmaydi. Deploy'dan oldin .env.example, Compose va haqiqiy secret/DB/network sozlamalarini loyiha egasi bilan tekshiring.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+$kind: collection
+description: "TY 7.5: topilmasa HTTP 200, not_found=true, result=false, code=404."
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test('200 + not_found=true, code 404', () => {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.eql({ not_found: true, result: false, code: 404, message: 'Korsatkich topilmadi' });
+      });
+    language: text/javascript
+order: 2000

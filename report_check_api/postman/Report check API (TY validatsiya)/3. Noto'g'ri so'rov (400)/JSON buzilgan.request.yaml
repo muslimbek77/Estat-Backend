@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: '{"inn": "{{inn}}", '
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set('expected_message', 'Sorov formati buzilgan (JSON)');
+    language: text/javascript
+order: 8000

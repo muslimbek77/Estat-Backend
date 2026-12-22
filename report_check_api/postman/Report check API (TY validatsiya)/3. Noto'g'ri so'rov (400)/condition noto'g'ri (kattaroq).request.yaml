@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/report/check"
+method: POST
+headers:
+  Content-Type: application/json; charset=UTF-8
+body:
+  type: text
+  content: |-
+    {
+      "inn": "{{inn}}",
+      "form_id": "{{form_id}}",
+      "yil": {{yil}},
+      "period": "{{period}}",
+      "section": "{{section}}",
+      "code_1": "{{code_1}}",
+      "column": "{{column}}",
+      "value": 1,
+      "condition": "kattaroq"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set('expected_message', 'condition maydoni notogri qiymatga ega');
+    language: text/javascript
+order: 1000
