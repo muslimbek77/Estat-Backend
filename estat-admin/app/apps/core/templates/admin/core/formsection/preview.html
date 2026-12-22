@@ -1,0 +1,99 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'estat/form-workspace.css' %}">
+{% endblock %}
+
+{% block content_title %}{{ title }}{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">Bosh sahifa</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin:core_formsection_changelist' %}">Forma bo‘limlari</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ section.code }}</li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<section class="estat-workspace" aria-labelledby="estat-section-title">
+  <header class="estat-section-header">
+    <div>
+      <p class="estat-section-meta">{{ section.form_version }} <span aria-hidden="true">/</span> {{ section.code }}</p>
+      <h2 id="estat-section-title">{{ section.title_uz|default:section.code }}</h2>
+      <p class="estat-section-meta">{{ section.get_kind_display }}</p>
+    </div>
+    <span class="estat-status estat-status--{{ section.form_version.status }}">
+      {{ section.form_version.get_status_display }}
+    </span>
+    <a class="estat-action" href="{% url 'admin:core_formsection_change' section.pk %}">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Bo‘limga qaytish
+    </a>
+  </header>
+
+  {% if view_links or add_links %}
+  <nav class="estat-workspace-links" aria-label="Bo‘lim amallari">
+    <div class="estat-link-group">
+      {% for label, url in view_links %}<a class="estat-action" href="{{ url }}">{{ label }}</a>{% endfor %}
+    </div>
+    {% if add_links %}
+    <div class="estat-link-group">
+      {% for label, url in add_links %}
+        <a class="estat-action estat-action--accent" href="{{ url }}"><i class="fas fa-plus" aria-hidden="true"></i> {{ label }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  <div class="estat-table-card">
+    <div class="estat-table-heading">
+      <div>
+        <h3>Jadval tuzilishi</h3>
+        <p>Har bir katakda ma’lumot qanday kiritilishi ko‘rsatilgan.</p>
+      </div>
+      <span>{{ page.paginator.count }} ta satr · {{ columns|length }} ta asosiy ustun</span>
+    </div>
+    {% if columns and table %}
+      <div class="estat-table-scroll" tabindex="0" role="region" aria-label="Bo‘lim jadvali">
+        <table class="estat-grid">
+          <thead><tr>
+            <th scope="col">Satr</th>
+            {% for column in columns %}
+              <th scope="col">
+                {{ column.title_uz|default:column.key }}
+                <small><code>{{ column.key }}</code> · {{ column.get_value_type_display }}</small>
+              </th>
+            {% endfor %}
+          </tr></thead>
+          <tbody>
+            {% for row, cells in table %}
+              <tr>
+                <th scope="row">
+                  <code>{{ row.code }}</code> {{ row.title_uz|default_if_none:"" }}
+                  {% if row.kind == 'template' %}<small>{{ row.get_kind_display }}</small>{% endif %}
+                </th>
+                {% for mode, label in cells %}<td><span class="estat-cell estat-cell--{{ mode }}">{{ label }}</span></td>{% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="estat-table-note">Jadvalni to‘ldirish uchun satr va asosiy ustun qo‘shing.</p>
+    {% endif %}
+    {% if child_columns %}
+      <p class="estat-table-note"><strong>Ichki satr ustunlari</strong>
+        {% for column in child_columns %}<code>{{ column.key }}</code> {{ column.title_uz|default_if_none:"" }}{% if not forloop.last %}, {% endif %}{% endfor %}
+      </p>
+    {% endif %}
+    {% if page.paginator.num_pages > 1 %}
+      <nav class="estat-pagination" aria-label="Jadval sahifalari">
+        <span>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }} satr</span>
+        {% if page.has_previous %}<a class="estat-action" href="?page={{ page.previous_page_number }}">Oldingi</a>{% endif %}
+        {% if page.has_next %}<a class="estat-action" href="?page={{ page.next_page_number }}">Keyingi</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+<details class="estat-rule-builder" data-rule-builder hidden>
+  <summary>Oddiy qoidani kataklardan tuzish</summary>
+  <p>Forma versiyasi, bo‘lim va qoida turini tanlang. Muharrir aniq satrlar va asosiy ustunlar bilan ishlaydi.</p>
+  <div class="estat-builder-fields">
+    <label>Asosiy satr <select data-field="row"></select></label>
+    <label>Asosiy ustun <select data-field="column"></select></label>
+    <label data-kind="check">Taqqoslash
+      <select data-field="operator">
+        <option value="=">Teng (=)</option><option value="!=">Teng emas (≠)</option>
+        <option value=">">Katta (&gt;)</option><option value=">=">Katta yoki teng (≥)</option>
+        <option value="<">Kichik (&lt;)</option><option value="<=">Kichik yoki teng (≤)</option>
+      </select>
+    </label>
+    <label data-kind="check calc">Ikkinchi satr <select data-field="other-row"></select></label>
+    <label data-kind="check calc">Ikkinchi ustun <select data-field="other-column"></select></label>
+    <label data-kind="calc">Qo‘shiladigan satr <select data-field="sum-row"></select></label>
+    <label data-kind="calc">Qo‘shiladigan ustun <select data-field="sum-column"></select></label>
+  </div>
+  <p data-builder-status role="status"></p>
+  <button type="button" class="btn btn-primary" data-build-rule disabled>JSON maydoniga yozish</button>
+</details>
+{% include "django/forms/widgets/textarea.html" %}

@@ -1,7 +1,12 @@
 from django import forms
 from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.db import transaction
-from django.urls import reverse
+from django.db.models import Exists, OuterRef
+from django.http import Http404, JsonResponse
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
@@ -14,6 +19,7 @@ from .models import (
     Organization, OrganizationMember, OrganizationMemberLog, OrganizationCode,
     Report, ReportSection, ReportSubmission, ReportEvent, Notification, OkedChange, RegistrySyncLog,
 )
+from .rule_editor import RuleEditorForm
 
 
 def I18N(field: str) -> tuple[str, ...]:
@@ -238,15 +244,16 @@ class FormVersionAdmin(admin.ModelAdmin):
             fields += tuple(field.name for field in self.model._meta.fields)
         return tuple(dict.fromkeys(fields))
 
-    @admin.action(description="Tanlangan draft versiyalarni e'lon qilish")
+    @admin.action(permissions=['change'], description="Tanlangan draft versiyalarni e'lon qilish")
     def publish_versions(self, request, queryset):
         draft_ids = list(queryset.filter(status='draft').values_list('pk', flat=True))
-        # Bitta so'rovda jadval ustunlari va satrlari bor versiyalarni aniqlab, admin ro'yxatidagi N+1 ni chetlab o'tamiz.
+        # EXISTS satrlar va ustunlarning ko'paytmasini hosil qilmaydi.
         ready_ids = FormSection.objects.filter(
             form_version_id__in=draft_ids,
-            columns__isnull=False,
-            rows__isnull=False,
-        ).values_list('form_version_id', flat=True).distinct()
+        ).filter(
+            Exists(FormColumn.objects.filter(section_id=OuterRef('pk'))),
+            Exists(FormRow.objects.filter(section_id=OuterRef('pk'))),
+        ).values_list('form_version_id', flat=True)
         with transaction.atomic():
             published = FormVersion.objects.filter(pk__in=ready_ids, status='draft').update(
                 status='published', published_at=timezone.now(),
@@ -255,7 +262,7 @@ class FormVersionAdmin(admin.ModelAdmin):
         self.message_user(request, f"{published} ta versiya e'lon qilindi; {skipped} tasi o'tkazib yuborildi.",
                           level=messages.SUCCESS if published else messages.WARNING)
 
-    @admin.action(description='Tanlangan e’lon qilingan versiyalarni arxivlash')
+    @admin.action(permissions=['change'], description='Tanlangan e’lon qilingan versiyalarni arxivlash')
     def archive_versions(self, request, queryset):
         # E'lon qilingan shakl tahrirlanmaydi; o'zgarishlar yangi draft versiyada kiritiladi.
         updated = queryset.filter(status='published').update(status='archived')
@@ -264,6 +271,7 @@ class FormVersionAdmin(admin.ModelAdmin):
 
 @admin.register(FormRule)
 class FormRuleAdmin(DraftVersionAdminMixin, admin.ModelAdmin):
+    form = RuleEditorForm
     list_display = ('id', 'form_version', 'section', 'order', 'no', 'kind', 'severity', 'needs_comment', 'is_active')
     list_display_links = ('id', 'no')
     list_filter = ('kind', 'severity', 'is_active', 'needs_comment')
@@ -271,11 +279,54 @@ class FormRuleAdmin(DraftVersionAdminMixin, admin.ModelAdmin):
     autocomplete_fields = ('form_version', 'section')
     list_select_related = ('form_version__form', 'section')
     readonly_fields = ('created_at', 'updated_at')
-    fields = ('form_version', 'section', 'order', 'no', 'kind', 'severity', 'needs_comment', 'is_active',
-              'spec', 'note', 'created_at', 'updated_at')
+    fieldsets = (
+        ('Qoida qayerda ishlaydi', {'fields': ('form_version', 'section', 'kind')}),
+        ('Qoida mazmuni', {'fields': ('spec',)}),
+        ('Qo‘llash sozlamalari', {'fields': ('severity', 'needs_comment', 'is_active', 'order', 'no', 'note')}),
+        ('Tarix', {'fields': ('created_at', 'updated_at')}),
+    )
     # Qoidalar JSON spec'i og'ir bo'lishi mumkin; sahifalash va umumiy sanashni o'chirish ro'yxatni yengillashtiradi.
     show_full_result_count = False
     list_per_page = 100
+
+    class Media:
+        js = ('estat/rule-editor.js',)
+        css = {'all': ('estat/form-workspace.css',)}
+
+    def has_change_permission(self, request, obj=None):
+        return _version_is_draft(obj) and super().has_change_permission(request, obj)
+
+    def get_changelist_instance(self, request):
+        changelist = super().get_changelist_instance(request)
+        changelist.result_list = changelist.result_list.defer('spec', 'note')
+        return changelist
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super().get_form(request, obj, change=change, **kwargs)
+        if 'spec' in form.base_fields:
+            form.base_fields['spec'].widget.attrs['data-cells-url'] = reverse('admin:core_formrule_cells')
+        return form
+
+    def get_urls(self):
+        return [
+            path('cells/', self.admin_site.admin_view(self.rule_cells), name='core_formrule_cells'),
+        ] + super().get_urls()
+
+    def rule_cells(self, request):
+        if not (self.has_add_permission(request) or self.has_change_permission(request)):
+            raise PermissionDenied
+        version = request.GET.get('version', '')
+        section = request.GET.get('section', '')
+        if not all(value.isascii() and value.isdecimal() and len(value) <= 18 for value in (version, section)):
+            raise Http404
+        sections = FormSection.objects.filter(form_version_id=version, form_version__status='draft', pk=section)
+        if not sections.exists():
+            raise Http404
+        rows = list(FormRow.objects.filter(section__in=sections).order_by('order', 'pk')
+                    .values('code', 'title_uz', 'kind')[:501])
+        columns = list(FormColumn.objects.filter(section__in=sections, scope='row').order_by('number', 'pk')
+                       .values('key', 'title_uz', 'value_type'))
+        return JsonResponse({'rows': rows[:500], 'columns': columns, 'more_rows': len(rows) > 500})
 
 
 class FormColumnInline(admin.TabularInline):
@@ -303,12 +354,77 @@ class FormSectionAdmin(DraftVersionAdminMixin, admin.ModelAdmin):
     search_fields = ('code', 'title_uz', 'title_ru', 'form_version__form__code')
     autocomplete_fields = ('form_version',)
     list_select_related = ('form_version__form',)
-    readonly_fields = ('created_at', 'updated_at')
+    readonly_fields = ('workspace_link', 'created_at', 'updated_at')
     # Minglab bo'limda filtrlashda faqat sahifadagi natijani hisoblaymiz.
     show_full_result_count = False
     list_per_page = 100
     # Satrlar ko'p bo'lishi mumkin (yuzlab), shuning uchun ular alohida sahifada: "Forma satrlari"
     inlines = (FormColumnInline,)
+
+    class Media:
+        css = {'all': ('estat/form-workspace.css',)}
+
+    @admin.display(description="Bo‘lim bilan ishlash")
+    def workspace_link(self, obj):
+        if not obj or not obj.pk:
+            return 'Jadvalni ko‘rish uchun bo‘limni saqlang.'
+        url = reverse('admin:core_formsection_preview', args=[obj.pk])
+        return format_html(
+            '<a class="estat-preview-link" href="{}"><i class="fas fa-table" aria-hidden="true"></i> '
+            'Jadval, satrlar va qoidalarni ko‘rish</a>', url,
+        )
+
+    def get_urls(self):
+        return [
+            path('<int:section_id>/preview/', self.admin_site.admin_view(self.preview),
+                 name='core_formsection_preview'),
+        ] + super().get_urls()
+
+    def preview(self, request, section_id):
+        section = self.get_object(request, str(section_id))
+        if section is None:
+            raise Http404
+        if not self.has_view_or_change_permission(request, section):
+            raise PermissionDenied
+
+        rows = section.rows.only('code', 'title_uz', 'kind', 'cells').order_by('order', 'pk')
+        page = Paginator(rows, 50).get_page(request.GET.get('page'))
+        columns = list(section.columns.order_by('scope', 'number', 'pk'))
+        row_columns = [column for column in columns if column.scope == 'row']
+        mode_labels = dict(FormColumn._meta.get_field('mode').choices)
+        table = []
+        for row in page:
+            overrides = row.cells if isinstance(row.cells, dict) else {}
+            cells = []
+            for column in row_columns:
+                override = overrides.get(column.key)
+                mode = (override.get('mode') or column.mode) if isinstance(override, dict) else column.mode
+                mode = mode if isinstance(mode, str) and mode in mode_labels else column.mode
+                cells.append((mode, mode_labels.get(mode, mode)))
+            table.append((row, cells))
+
+        def allowed(model, actions):
+            return any(request.user.has_perm(f'core.{action}_{model}') for action in actions)
+
+        view_links, add_links = [], []
+        for model, label in [('formrow', 'Satrlar'), ('formcolumn', 'Ustunlar'), ('formrule', 'Qoidalar')]:
+            if allowed(model, ('view', 'change')):
+                url = reverse(f'admin:core_{model}_changelist') + f'?section__id__exact={section.pk}'
+                view_links.append((label, url))
+            if allowed(model, ('add',)) and section.form_version.status == 'draft':
+                query = f'?section={section.pk}'
+                if model == 'formrule':
+                    query += f'&form_version={section.form_version_id}'
+                singular = {'formrow': 'Satr', 'formcolumn': 'Ustun', 'formrule': 'Qoida'}
+                add_links.append((f'{singular[model]} qo‘shish', reverse(f'admin:core_{model}_add') + query))
+
+        return TemplateResponse(request, 'admin/core/formsection/preview.html', {
+            **self.admin_site.each_context(request),
+            'title': 'Jadval ko‘rigi',
+            'opts': self.model._meta, 'section': section, 'page': page, 'columns': row_columns,
+            'child_columns': [column for column in columns if column.scope == 'child'],
+            'table': table, 'view_links': view_links, 'add_links': add_links,
+        })
 
 
 @admin.register(FormColumn)

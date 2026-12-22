@@ -126,7 +126,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'uz'
 TIME_ZONE = 'Asia/Tashkent'
 USE_I18N = True
 USE_TZ = True
@@ -156,6 +156,8 @@ JAZZMIN_SETTINGS = {
     'order_with_respect_to': ['users', 'core', 'inspectors', 'auth'],
     'show_ui_builder': False,
     'custom_css': 'estat/admin.css',
+    'use_google_fonts_cdn': False,
+    'changeform_format_overrides': {'core.formrule': 'single'},
     'icons': {
         'auth.user': 'fas fa-user-shield',
         'auth.Group': 'fas fa-users-cog',
@@ -177,6 +179,7 @@ JAZZMIN_SETTINGS = {
         'core.FormRow': 'fas fa-grip-lines',
         'core.FormSchedule': 'fas fa-clock',
         'core.FormCode': 'fas fa-link',
+        'core.FormRule': 'fas fa-check-double',
         'core.Organization': 'fas fa-building',
         'core.OrganizationMember': 'fas fa-user-tie',
         'core.OrganizationMemberLog': 'fas fa-history',
@@ -187,6 +190,10 @@ JAZZMIN_SETTINGS = {
         'inspectors.Department': 'fas fa-sitemap',
         'inspectors.Inspector': 'fas fa-user-check',
     },
+}
+
+JAZZMIN_UI_TWEAKS = {
+    'sidebar_fixed': True,
 }
 
 LOGGING = {

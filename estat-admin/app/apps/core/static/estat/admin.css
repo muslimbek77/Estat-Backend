@@ -18,3 +18,111 @@
     border-color: #80bdff !important;
     box-shadow: 0 0 0 .2rem rgba(0, 123, 255, .25);
 }
+
+:root {
+    --estat-ink: #172b40;
+    --estat-muted: #495e70;
+    --estat-teal: #176a56;
+    --estat-border: #d9e3eb;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#jazzy-sidebar {
+    --bs-secondary-bg-rgb: 19, 43, 64;
+    background: #132b40;
+}
+
+#jazzy-logo {
+    border-block-end-color: #395268;
+}
+
+#jazzy-logo .brand-text {
+    color: #fff;
+    font-weight: 650 !important;
+}
+
+#jazzy-sidebar .nav-header {
+    color: #b7c8d6;
+    font-weight: 650;
+}
+
+#jazzy-sidebar .nav-link {
+    border-radius: .45rem;
+    color: #e2ebf2;
+}
+
+#jazzy-sidebar .nav-link:hover,
+#jazzy-sidebar .nav-link.active {
+    background: #24485f;
+    color: #fff;
+}
+
+#jazzy-sidebar .nav-link.active {
+    box-shadow: inset 3px 0 #68cdb1;
+}
+
+#jazzy-navbar {
+    --bs-body-bg-rgb: 255, 255, 255;
+    border-block-end: 1px solid var(--estat-border);
+    background: #fff;
+}
+
+.app-main {
+    background: #f1f5f8;
+    color: var(--estat-ink);
+}
+
+.app-content-header h3 {
+    font-weight: 700;
+}
+
+.app-main .card {
+    border: 1px solid var(--estat-border);
+    border-radius: .65rem;
+    box-shadow: 0 2px 9px rgba(21, 43, 62, .05);
+}
+
+.app-main .card-header {
+    border-block-end-color: var(--estat-border);
+}
+
+.app-main .btn-primary,
+.app-main .btn-success,
+.login-box .btn-primary {
+    background: var(--estat-teal);
+    border-color: var(--estat-teal);
+    color: #fff;
+}
+
+.app-main .btn-primary:not(:disabled):hover,
+.app-main .btn-success:not(:disabled):hover,
+.login-box .btn-primary:not(:disabled):hover {
+    background: #125443;
+    border-color: #125443;
+}
+
+.app-main #jazzy-actions .btn-info {
+    background: #fff;
+    border-color: #aac5be;
+    color: #145446;
+}
+
+.app-main #jazzy-actions .btn-info:hover {
+    background: #e7f5ef;
+    border-color: var(--estat-teal);
+}
+
+.app-main .table thead th {
+    background: #edf3f8;
+    color: var(--estat-ink);
+}
+
+.app-main :focus-visible,
+#jazzy-sidebar :focus-visible,
+#jazzy-navbar :focus-visible {
+    outline: 2px solid #2671ac;
+    outline-offset: 2px;
+}

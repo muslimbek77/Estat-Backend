@@ -102,6 +102,7 @@ sozlamalari har bir servisning README faylida berilgan.
 
 ## Hujjatlar
 
+- [Admin panel bo‘yicha bajarilgan ishlar va kelgusi rejalar](./docs/2026-12-22-estat-admin-texnik-hisobot.md) · [A4 PDF](./docs/2026-12-22-estat-admin-texnik-hisobot.pdf)
 - [Ekotizim bo‘yicha qo‘llanma (HTML)](./estat-ekotizimi-qollanma.html)
 - [Ekotizim bo‘yicha qo‘llanma (PDF)](./estat-ekotizimi-qollanma.pdf)
 
