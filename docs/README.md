@@ -2,7 +2,7 @@
 
 ## Admin panel
 
-- [Yangilangan texnik hisobot](2026-12-23-estat-admin-ai-texnik-hisobot.md) va [A4 PDF](2026-12-23-estat-admin-ai-texnik-hisobot.pdf)
+- [Yakuniy texnik hisobot va skrinshotlar](2026-12-23-estat-admin-ai-texnik-hisobot.md) va [A4 PDF](2026-12-23-estat-admin-ai-texnik-hisobot.pdf)
 - [Admin servisni ishga tushirish](../estat-admin/README.md)
 - [Rahbarga taqdimot va pilot uchun takliflar](../estat-admin/docs/ADMIN_TAKLIFLARI.md)
 

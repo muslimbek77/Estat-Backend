@@ -103,7 +103,7 @@ sozlamalari har bir servisning README faylida berilgan.
 ## Hujjatlar
 
 - [Hujjatlar mundarijasi](./docs/README.md)
-- [Admin panel va AI dataset bo‘yicha yangilangan texnik hisobot](./docs/2026-12-23-estat-admin-ai-texnik-hisobot.md) · [A4 PDF](./docs/2026-12-23-estat-admin-ai-texnik-hisobot.pdf)
+- [Admin panel va AI dataset bo‘yicha yakuniy hisobot va skrinshotlar](./docs/2026-12-23-estat-admin-ai-texnik-hisobot.md) · [A4 PDF](./docs/2026-12-23-estat-admin-ai-texnik-hisobot.pdf)
 - [AI uchun offline bilim to‘plamini tayyorlash](./docs/ai-dataset.md)
 - [Frontend uchun 1001-shakl API namunasi](./docs/frontend-contracts/examples/README.md)
 - [Ekotizim bo‘yicha qo‘llanma (HTML)](./estat-ekotizimi-qollanma.html)
