@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+
+{% block content %}
+{% if estat_constructor_button and not is_popup %}
+<div class="col-12">
+  <div class="estat-constructor-entry">
+    <div><h2>Jadval va qoidalar</h2><p>Bo'lim, satr va ustunlarni vizual tahrirda oching.</p></div>
+    {{ estat_constructor_button }}
+  </div>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

@@ -101,6 +101,25 @@
 
 .estat-table-card { margin-top: 1rem; }
 
+.estat-row-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    padding: 1rem 1.2rem 0;
+}
+
+.estat-row-search label { margin: 0; }
+
+.estat-row-search input {
+    min-width: 0;
+    width: min(100%, 19rem);
+    min-height: 2.35rem;
+    border: 1px solid var(--estat-border);
+    border-radius: .45rem;
+    padding: .35rem .65rem;
+}
+
 .estat-table-heading {
     display: flex;
     flex-wrap: wrap;

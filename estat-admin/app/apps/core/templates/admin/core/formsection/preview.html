@@ -1,5 +1,5 @@
 {% extends "admin/base_site.html" %}
-{% load static %}
+{% load static form_labels %}
 
 {% block extrastyle %}{{ block.super }}
 <link rel="stylesheet" href="{% static 'estat/form-workspace.css' %}">
@@ -26,6 +26,9 @@
     <span class="estat-status estat-status--{{ section.form_version.status }}">
       {{ section.form_version.get_status_display }}
     </span>
+    {% if perms.core.view_formversion or perms.core.change_formversion %}
+    <a class="estat-action estat-action--accent" href="{{ constructor_url }}">Konstruktorni ochish</a>
+    {% endif %}
     <a class="estat-action" href="{% url 'admin:core_formsection_change' section.pk %}">
       <i class="fas fa-arrow-left" aria-hidden="true"></i> Bo‘limga qaytish
     </a>
@@ -47,10 +50,20 @@
   {% endif %}
 
   <div class="estat-table-card">
+    <form method="get" class="estat-row-search" role="search">
+      <label for="row-search">Satr kodi yoki nomi</label>
+      <input type="search" id="row-search" name="q" value="{{ search }}">
+      <button type="submit" class="estat-action">Qidirish</button>
+      {% if search %}<a class="estat-action" href="{{ request.path }}">Barcha satrlar</a>{% endif %}
+    </form>
     <div class="estat-table-heading">
       <div>
         <h3>Jadval tuzilishi</h3>
+        {% if is_dynamic %}
+        <p>Satr andozasi foydalanuvchi hisobotga qo‘shadigan satrlarning tuzilishini belgilaydi.</p>
+        {% else %}
         <p>Har bir katakda ma’lumot qanday kiritilishi ko‘rsatilgan.</p>
+        {% endif %}
       </div>
       <span>{{ page.paginator.count }} ta satr · {{ columns|length }} ta asosiy ustun</span>
     </div>
@@ -61,7 +74,7 @@
             <th scope="col">Satr</th>
             {% for column in columns %}
               <th scope="col">
-                {{ column.title_uz|default:column.key }}
+                {{ column.title_uz|default:column.key|label_text }}
                 <small><code>{{ column.key }}</code> · {{ column.get_value_type_display }}</small>
               </th>
             {% endfor %}
@@ -70,7 +83,7 @@
             {% for row, cells in table %}
               <tr>
                 <th scope="row">
-                  <code>{{ row.code }}</code> {{ row.title_uz|default_if_none:"" }}
+                  <code>{{ row.code }}</code> {{ row.title_uz|default_if_none:""|label_text }}
                   {% if row.kind == 'template' %}<small>{{ row.get_kind_display }}</small>{% endif %}
                 </th>
                 {% for mode, label in cells %}<td><span class="estat-cell estat-cell--{{ mode }}">{{ label }}</span></td>{% endfor %}
@@ -79,6 +92,8 @@
           </tbody>
         </table>
       </div>
+    {% elif search and not table %}
+      <p class="estat-table-note">Bu bo‘limda qidiruvga mos satr topilmadi.</p>
     {% else %}
       <p class="estat-table-note">Jadvalni to‘ldirish uchun satr va asosiy ustun qo‘shing.</p>
     {% endif %}
@@ -90,8 +105,8 @@
     {% if page.paginator.num_pages > 1 %}
       <nav class="estat-pagination" aria-label="Jadval sahifalari">
         <span>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }} satr</span>
-        {% if page.has_previous %}<a class="estat-action" href="?page={{ page.previous_page_number }}">Oldingi</a>{% endif %}
-        {% if page.has_next %}<a class="estat-action" href="?page={{ page.next_page_number }}">Keyingi</a>{% endif %}
+        {% if page.has_previous %}<a class="estat-action" href="{% querystring page=page.previous_page_number %}">Oldingi</a>{% endif %}
+        {% if page.has_next %}<a class="estat-action" href="{% querystring page=page.next_page_number %}">Keyingi</a>{% endif %}
       </nav>
     {% endif %}
   </div>

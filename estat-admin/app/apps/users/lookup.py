@@ -241,7 +241,9 @@ class AuthUserColumnsMixin:
         return queryset, may_have_duplicates
 
     def user_display(self, obj, field: str = 'user_id') -> str:
-        user = getattr(obj, f'{field}_obj', None)
-        if user is None and getattr(obj, field, None):
-            user = AuthUser.objects.filter(pk=getattr(obj, field)).first()
-        return user_label(user, getattr(obj, field, None))
+        user_id = getattr(obj, field, None)
+        cached = f'{field}_obj'
+        if hasattr(obj, cached):
+            return user_label(getattr(obj, cached), user_id)
+        user = AuthUser.objects.filter(pk=user_id).first() if user_id else None
+        return user_label(user, user_id)

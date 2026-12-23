@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="estat-launch col-12" aria-label="Forma versiyasini tanlash">
+  <header class="estat-constructor-entry">
+    <div>
+      <h2>Versiyani tanlang</h2>
+      <p>Qoralamalar tahrirlanadi. E'lon qilingan va arxiv versiyalari ko'rish uchun ochiladi.</p>
+    </div>
+    {% if can_add_version %}
+    <a class="estat-secondary-button" href="{% url 'admin:core_formversion_add' %}">+ Yangi versiya</a>
+    {% endif %}
+  </header>
+  <form method="get" class="estat-launch-filter" role="search">
+    <label for="constructor-search">Forma kodi, nomi yoki yil
+      <input type="search" id="constructor-search" name="q" value="{{ search }}" maxlength="150">
+    </label>
+    <label for="constructor-status">Holat
+      <select id="constructor-status" name="status">
+        <option value="">Barcha holatlar</option>
+        {% for value, label in status_choices %}
+        <option value="{{ value }}"{% if value == status %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="estat-secondary-button" type="submit">Qidirish</button>
+    {% if search or status %}<a href="{{ request.path }}">Tozalash</a>{% endif %}
+  </form>
+  <ul class="estat-launch-list">
+    {% for version in page %}
+    <li>
+      <div>
+        <span class="estat-launch-code">{{ version.form.code }} / {{ version.year }}</span>
+        <strong>{{ version.title_uz|default:version.form.name_uz|striptags }}</strong>
+      </div>
+      <div class="estat-launch-actions">
+        <span class="estat-launch-status estat-launch-status--{{ version.status }}">{{ version.get_status_display }}</span>
+        <a class="estat-constructor-button estat-constructor-button--small" href="{% url 'admin:core_formversion_constructor' version.pk %}"
+           aria-label="{{ version.form.code }} {{ version.year }} konstruktorini ochish">Ochish</a>
+      </div>
+    </li>
+    {% empty %}
+    <li>Qidiruvga mos forma versiyasi topilmadi.</li>
+    {% endfor %}
+  </ul>
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="estat-launch-pagination" aria-label="Versiyalar sahifalari">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Oldingi</a>{% endif %}
+    <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Keyingi</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

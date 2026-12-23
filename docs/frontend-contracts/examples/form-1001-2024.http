@@ -1,0 +1,8 @@
+@baseUrl = http://localhost
+@accessToken = paste-admin-access-token-here
+
+### 1001-shakl, 2024 versiyasi (draft, admin token kerak)
+GET {{baseUrl}}/core/api/v1/forms/98/versions/270/
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+Accept-Language: uz

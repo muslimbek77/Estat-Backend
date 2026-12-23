@@ -1,0 +1,3015 @@
+{
+  "id": 270,
+  "form_id": 98,
+  "year": 2024,
+  "status": "draft",
+  "published_at": null,
+  "form_code": "1001",
+  "period_type": "annual",
+  "rules_status": "none",
+  "submit_rules": [],
+  "rule_sources": {},
+  "title_uz": "1 birja",
+  "title_cyr": null,
+  "title_ru": "Годовая",
+  "title_kr": null,
+  "title_en": null,
+  "deadline_note_uz": "17 martdan kechiktirmay",
+  "deadline_note_ru": "не позднее 17 марта",
+  "sections": [
+    {
+      "id": 2022,
+      "code": "form_1001_1",
+      "order": 1,
+      "kind": "fixed",
+      "title_uz": "Titul",
+      "title_cyr": null,
+      "title_ru": "Титул",
+      "title_kr": null,
+      "title_en": null,
+      "chapter_uz": "Titul",
+      "chapter_ru": "Титул",
+      "paragraph_uz": "",
+      "paragraph_ru": null,
+      "instruction_file_uz": null,
+      "instruction_file_ru": null,
+      "is_submittable": false,
+      "header": [
+        [
+          {
+            "text_uz": "<b>BIRJA FAOLIYATI TO‘G‘RISIDA 2024-YIL UCHUN HISOBOT</b>",
+            "text_ru": "<b>ОТЧЕТ О БИРЖЕВОЙ ДЕЯТЕЛЬНОСТИ ЗА 2024 ГОД</b>",
+            "colspan": 4
+          }
+        ],
+        [
+          {
+            "colspan": 4
+          }
+        ],
+        [
+          {
+            "text_uz": "O‘zbekiston Respublikasi Davlat statistika qo‘mitasiga",
+            "text_ru": "В Государственный комитет Республики Узбекистан по статистике",
+            "colspan": 2,
+            "rowspan": 2
+          },
+          {
+            "text_uz": "Taqdim etish muddati",
+            "text_ru": "Срок представления"
+          },
+          {
+            "text_uz": "1 birja shakli"
+          }
+        ],
+        [
+          {
+            "text_uz": "1 martdan<br>kechiktirmay",
+            "text_ru": "не позднее<br>1 марта"
+          },
+          {
+            "text_uz": "Yillik",
+            "text_ru": "Годовая"
+          }
+        ],
+        [
+          {
+            "colspan": 4
+          }
+        ],
+        [
+          {
+            "text_uz": "Hisobot topshiruvchi sub’yekt nomi",
+            "text_ru": "Наименование отчитывающегося субъекта",
+            "colspan": 2
+          },
+          {
+            "text_uz": "xos raqamlar",
+            "text_ru": "коды",
+            "colspan": 2
+          }
+        ],
+        [
+          {
+            "colspan": 2,
+            "rowspan": 2
+          },
+          {},
+          {
+            "text_uz": "KTUT",
+            "text_ru": "ОКПО"
+          }
+        ],
+        [
+          {},
+          {
+            "text_uz": "STIR",
+            "text_ru": "ИНН"
+          }
+        ]
+      ],
+      "body": [],
+      "layout": {},
+      "columns": [],
+      "rows": [],
+      "rules": []
+    },
+    {
+      "id": 2023,
+      "code": "form_1001_2",
+      "order": 2,
+      "kind": "fixed",
+      "title_uz": "1-BOB. BIRJA DAROMADLARI VA XARAJATLARI",
+      "title_cyr": null,
+      "title_ru": "ГЛАВА 1. О ДОХОДАХ И ЗАТРАТАХ БИРЖИ",
+      "title_kr": null,
+      "title_en": null,
+      "chapter_uz": "1-BOB",
+      "chapter_ru": "ГЛАВА 1",
+      "paragraph_uz": "",
+      "paragraph_ru": null,
+      "instruction_file_uz": null,
+      "instruction_file_ru": null,
+      "is_submittable": false,
+      "header": [
+        [
+          {
+            "text_uz": "ming so‘m",
+            "text_ru": "тысяч сум",
+            "colspan": 4
+          }
+        ],
+        [
+          {
+            "text_uz": "Ko‘rsatkichlar nomi",
+            "text_ru": "Наименование показателей"
+          },
+          {
+            "text_uz": "Satr kodi",
+            "text_ru": "Код строки"
+          },
+          {
+            "text_uz": "Hisobot yilida",
+            "text_ru": "За отчетный год"
+          }
+        ],
+        [
+          {
+            "text_uz": "A"
+          },
+          {
+            "text_uz": "B"
+          },
+          {
+            "text_uz": "1"
+          }
+        ]
+      ],
+      "body": [
+        {
+          "row": "101",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Birja faoliyatidan sof tushum",
+              "text_ru": "Чистая выручка от биржевой деятельности"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "102",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "undan bitim foizlari bo‘yicha daromad",
+              "text_ru": "из нее доход по процентам от сделок"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "103",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Birja faoliyati xarajatlari",
+              "text_ru": "Затраты на биржевую деятельность"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Shu jumladan:",
+              "text_ru": "в том числе:"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "104",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "moddiy xarajatlar",
+              "text_ru": "материальные затраты"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "105",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Mehnatga haq to‘lash xarajatlari",
+              "text_ru": "расходы на оплату труда"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "106",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Davlat maqsadli fondlariga ajratmalar",
+              "text_ru": "отчисления в государственные целевые фонды"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "107",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Asosiy vositalar amortizatsiyasi",
+              "text_ru": "амортизация основных средств"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "108",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Boshqa xarajatlar",
+              "text_ru": "прочие затраты"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "ulardan:",
+              "text_ru": "из них:"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "109",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "operativ ijara bo‘yicha",
+              "text_ru": "по оперативной аренде"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "110",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "xizmat safari xarajatlari",
+              "text_ru": "затраты на командировки"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "111",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "ulardan kunlik chiqimlar",
+              "text_ru": "из них суточные"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "112",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "boshqa tashkilotlar xizmatlariga xaq to‘lash",
+              "text_ru": "оплата услуг сторонних организаций"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "113",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "nomoddiy aktivlarning amortizatsiyasi",
+              "text_ru": "амортизация нематериальных активов"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "114",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Sotish operatsiyalaridan tashqari daromadlar (+) va xarajatlar (-)",
+              "text_ru": "Доходы (+) и расходы (-) от внереализационных операций"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "ulardan:",
+              "text_ru": "из них:"
+            },
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "115",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "qisqa muddatli moliyaviy qo‘yilmalar (deposit qo‘yilmalar)dan daromadlar",
+              "text_ru": "доходы от краткосрочных финансовых вложений (депозитных вкладов)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "116",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qimmatbaho qog‘ozlar bo‘yicha daromadlar",
+              "text_ru": "доходы по ценным бумагам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "117",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qo‘shma korxonalar ulushida qatnashishdan daromadlar",
+              "text_ru": "доходы от долевого участия в совместных предприятиях"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "118",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Boshqa faoliyat natijalari; foyda (+), zarar (-)",
+              "text_ru": "Результат от прочей деятельности : прибыль (+), убыток (-)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "119",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Balans foyda (+), zarar (-) (101 satr – 103 satr +, -114 satr +, -118 satr )",
+              "text_ru": "Балансовая прибыль (+), убыток (-) (стр.101-стр.103 +,- стр 114 +,- стр.118 )"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "120",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Undan birja aksiyalari bo‘yicha o‘tgan yil uchun dividend to‘lovlari",
+              "text_ru": "из нее выплаты дивидендов по акциям биржи за предыдущий год"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "121",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qo‘shimcha qiymat solig‘i",
+              "text_ru": "налог на добавленную стоимость"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        }
+      ],
+      "layout": {},
+      "columns": [
+        {
+          "key": "g1",
+          "number": 1,
+          "scope": "row",
+          "role": "row_code",
+          "value_type": "text",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "readonly",
+          "is_required": false,
+          "title_uz": "Satr kodi",
+          "title_cyr": null,
+          "title_ru": "Код строки",
+          "title_kr": null,
+          "title_en": null
+        },
+        {
+          "key": "g2",
+          "number": 2,
+          "scope": "row",
+          "role": "value",
+          "value_type": "number",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "editable",
+          "is_required": false,
+          "title_uz": "Hisobot yilida",
+          "title_cyr": null,
+          "title_ru": "За отчетный год",
+          "title_kr": null,
+          "title_en": null
+        }
+      ],
+      "rows": [
+        {
+          "code": "101",
+          "order": 1,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Birja faoliyatidan sof tushum",
+          "title_cyr": null,
+          "title_ru": "Чистая выручка от биржевой деятельности",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "102",
+          "order": 2,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "undan bitim foizlari bo‘yicha daromad",
+          "title_cyr": null,
+          "title_ru": "из нее доход по процентам от сделок",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "103",
+          "order": 3,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Birja faoliyati xarajatlari",
+          "title_cyr": null,
+          "title_ru": "Затраты на биржевую деятельность",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "104",
+          "order": 4,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "moddiy xarajatlar",
+          "title_cyr": null,
+          "title_ru": "материальные затраты",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "105",
+          "order": 5,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Mehnatga haq to‘lash xarajatlari",
+          "title_cyr": null,
+          "title_ru": "расходы на оплату труда",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "106",
+          "order": 6,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Davlat maqsadli fondlariga ajratmalar",
+          "title_cyr": null,
+          "title_ru": "отчисления в государственные целевые фонды",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "107",
+          "order": 7,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Asosiy vositalar amortizatsiyasi",
+          "title_cyr": null,
+          "title_ru": "амортизация основных средств",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "108",
+          "order": 8,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Boshqa xarajatlar",
+          "title_cyr": null,
+          "title_ru": "прочие затраты",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "109",
+          "order": 9,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "operativ ijara bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по оперативной аренде",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "110",
+          "order": 10,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "xizmat safari xarajatlari",
+          "title_cyr": null,
+          "title_ru": "затраты на командировки",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "111",
+          "order": 11,
+          "kind": "fixed",
+          "level": 4,
+          "has_children": false,
+          "title_uz": "ulardan kunlik chiqimlar",
+          "title_cyr": null,
+          "title_ru": "из них суточные",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "112",
+          "order": 12,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "boshqa tashkilotlar xizmatlariga xaq to‘lash",
+          "title_cyr": null,
+          "title_ru": "оплата услуг сторонних организаций",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "113",
+          "order": 13,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "nomoddiy aktivlarning amortizatsiyasi",
+          "title_cyr": null,
+          "title_ru": "амортизация нематериальных активов",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "114",
+          "order": 14,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Sotish operatsiyalaridan tashqari daromadlar (+) va xarajatlar (-)",
+          "title_cyr": null,
+          "title_ru": "Доходы (+) и расходы (-) от внереализационных операций",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "115",
+          "order": 15,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "qisqa muddatli moliyaviy qo‘yilmalar (deposit qo‘yilmalar)dan daromadlar",
+          "title_cyr": null,
+          "title_ru": "доходы от краткосрочных финансовых вложений (депозитных вкладов)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "116",
+          "order": 16,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qimmatbaho qog‘ozlar bo‘yicha daromadlar",
+          "title_cyr": null,
+          "title_ru": "доходы по ценным бумагам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "117",
+          "order": 17,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qo‘shma korxonalar ulushida qatnashishdan daromadlar",
+          "title_cyr": null,
+          "title_ru": "доходы от долевого участия в совместных предприятиях",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "118",
+          "order": 18,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Boshqa faoliyat natijalari; foyda (+), zarar (-)",
+          "title_cyr": null,
+          "title_ru": "Результат от прочей деятельности : прибыль (+), убыток (-)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "119",
+          "order": 19,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Balans foyda (+), zarar (-) (101 satr – 103 satr +, -114 satr +, -118 satr )",
+          "title_cyr": null,
+          "title_ru": "Балансовая прибыль (+), убыток (-) (стр.101-стр.103 +,- стр 114 +,- стр.118 )",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "120",
+          "order": 20,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Undan birja aksiyalari bo‘yicha o‘tgan yil uchun dividend to‘lovlari",
+          "title_cyr": null,
+          "title_ru": "из нее выплаты дивидендов по акциям биржи за предыдущий год",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "121",
+          "order": 21,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Qo‘shimcha qiymat solig‘i",
+          "title_cyr": null,
+          "title_ru": "налог на добавленную стоимость",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 2024,
+      "code": "form_1001_3",
+      "order": 3,
+      "kind": "fixed",
+      "title_uz": "2-BOB. UMUMIY KO‘RSATKICHLAR",
+      "title_cyr": null,
+      "title_ru": "ГЛАВА 2. ОБЩИЕ ПОКАЗАТЕЛИ",
+      "title_kr": null,
+      "title_en": null,
+      "chapter_uz": "2-BOB",
+      "chapter_ru": "ГЛАВА 2",
+      "paragraph_uz": "",
+      "paragraph_ru": null,
+      "instruction_file_uz": null,
+      "instruction_file_ru": null,
+      "is_submittable": false,
+      "header": [
+        [
+          {
+            "text_uz": "Ko‘rsatkichlar nomi",
+            "text_ru": "Наименование показателей"
+          },
+          {
+            "text_uz": "Satr kodi",
+            "text_ru": "Код строки"
+          },
+          {
+            "text_uz": "O‘lchov birligi",
+            "text_ru": "Единица измерения"
+          },
+          {
+            "text_uz": "Yil boshidan",
+            "text_ru": "С начала года"
+          }
+        ],
+        [
+          {
+            "text_uz": "A"
+          },
+          {
+            "text_uz": "B"
+          },
+          {
+            "text_uz": "D"
+          },
+          {
+            "text_uz": "1"
+          }
+        ]
+      ],
+      "body": [
+        {
+          "row": "201",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Yil oxiriga ustav kapitalining miqdori",
+              "text_ru": "Величина уставного капитала на конец года"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "ming so‘m",
+              "text_ru": "тысяч сум"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "202",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Yil oxiriga birja a‘zolari soni",
+              "text_ru": "Количество членов биржи на конец года"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "203",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Birjada ro‘yxatga olingan broker idoralari soni",
+              "text_ru": "Количество зарегистрированных на бирже брокерских контор"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "204",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Hisobot davrida birja ro‘yxatidan o‘tgan broker idoralari va firmalarida ishlovchi brokerlarning o‘rtacha soni",
+              "text_ru": "Списочная численность брокеров в среднем за отчетный период, работающих<br>в брокерских конторах и фирмах, зарегистрированных на бирже"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "205",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "O‘tkazilgan savdolar soni (kim oshdi)",
+              "text_ru": "Число проведенных торгов (аукционов)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "206",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Tuzilgan birja shartnomalari soni",
+              "text_ru": "Число заключенных биржевых контрактов"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Shu jumladan:",
+              "text_ru": "в том числе:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "207",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "iste’mol mollari bo‘yicha",
+              "text_ru": "по потребительским товарам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "208",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "texnik-ishlab chiqarish mahsulotlari bo‘yicha",
+              "text_ru": "по продукции производственно-технического назначения"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "209",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "boshqa moddiy, fond boyliklari va xizmatlari bo‘yicha",
+              "text_ru": "по прочим материальным, фондовым ценностям и услугам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "210",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "valyuta savdosi bo‘yicha",
+              "text_ru": "по валютным торгам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "211",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "qimmatli qog‘ozlar bo‘yicha",
+              "text_ru": "по ценным бумагам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "212",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Tuzilgan fyuchers shartnomalari soni – jami",
+              "text_ru": "Число заключенных фьючерсных контрактов – всего"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "shu jumladan:",
+              "text_ru": "в том числе:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "213",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "istemol mollari bo‘yicha",
+              "text_ru": "по потребительским товарам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "214",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Texnik-ishlab chiqarish mahsulotlari bo‘yicha",
+              "text_ru": "по продукции производственно-технического назначения"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "birlik",
+              "text_ru": "единиц"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "215",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Tuzilgan birja shartnomalaridan birja yig‘imlari bo‘yicha daromad summasi (QQS hisobisiz)",
+              "text_ru": "Сумма дохода по биржевым сборам от заключенных биржевых контрактов (без учета НДС)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "ming so‘m",
+              "text_ru": "тысяч сум"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        },
+        {
+          "row": "216",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Savdoda qatnashish uchun badal summasi",
+              "text_ru": "Сумма взносов за участие в торгах"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "text_uz": "ming so‘m",
+              "text_ru": "тысяч сум"
+            },
+            {
+              "column": "g2"
+            }
+          ]
+        }
+      ],
+      "layout": {},
+      "columns": [
+        {
+          "key": "g1",
+          "number": 1,
+          "scope": "row",
+          "role": "row_code",
+          "value_type": "text",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "readonly",
+          "is_required": false,
+          "title_uz": "Satr kodi",
+          "title_cyr": null,
+          "title_ru": "Код строки",
+          "title_kr": null,
+          "title_en": null
+        },
+        {
+          "key": "g2",
+          "number": 2,
+          "scope": "row",
+          "role": "value",
+          "value_type": "number",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "editable",
+          "is_required": false,
+          "title_uz": "Yil boshidan",
+          "title_cyr": null,
+          "title_ru": "С начала года",
+          "title_kr": null,
+          "title_en": null
+        }
+      ],
+      "rows": [
+        {
+          "code": "201",
+          "order": 1,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Yil oxiriga ustav kapitalining miqdori",
+          "title_cyr": null,
+          "title_ru": "Величина уставного капитала на конец года",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "202",
+          "order": 2,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Yil oxiriga birja a‘zolari soni",
+          "title_cyr": null,
+          "title_ru": "Количество членов биржи на конец года",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "203",
+          "order": 3,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Birjada ro‘yxatga olingan broker idoralari soni",
+          "title_cyr": null,
+          "title_ru": "Количество зарегистрированных на бирже брокерских контор",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "204",
+          "order": 4,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Hisobot davrida birja ro‘yxatidan o‘tgan broker idoralari va firmalarida ishlovchi brokerlarning o‘rtacha soni",
+          "title_cyr": null,
+          "title_ru": "Списочная численность брокеров в среднем за отчетный период, работающих<br>в брокерских конторах и фирмах, зарегистрированных на бирже",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "205",
+          "order": 5,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "O‘tkazilgan savdolar soni (kim oshdi)",
+          "title_cyr": null,
+          "title_ru": "Число проведенных торгов (аукционов)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "206",
+          "order": 6,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Tuzilgan birja shartnomalari soni",
+          "title_cyr": null,
+          "title_ru": "Число заключенных биржевых контрактов",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "207",
+          "order": 7,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "iste’mol mollari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по потребительским товарам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "208",
+          "order": 8,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "texnik-ishlab chiqarish mahsulotlari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по продукции производственно-технического назначения",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "209",
+          "order": 9,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "boshqa moddiy, fond boyliklari va xizmatlari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по прочим материальным, фондовым ценностям и услугам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "210",
+          "order": 10,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "valyuta savdosi bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по валютным торгам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "211",
+          "order": 11,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "qimmatli qog‘ozlar bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по ценным бумагам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "212",
+          "order": 12,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Tuzilgan fyuchers shartnomalari soni – jami",
+          "title_cyr": null,
+          "title_ru": "Число заключенных фьючерсных контрактов – всего",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "213",
+          "order": 13,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "istemol mollari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по потребительским товарам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "214",
+          "order": 14,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Texnik-ishlab chiqarish mahsulotlari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "по продукции производственно-технического назначения",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "215",
+          "order": 15,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Tuzilgan birja shartnomalaridan birja yig‘imlari bo‘yicha daromad summasi (QQS hisobisiz)",
+          "title_cyr": null,
+          "title_ru": "Сумма дохода по биржевым сборам от заключенных биржевых контрактов (без учета НДС)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "216",
+          "order": 16,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Savdoda qatnashish uchun badal summasi",
+          "title_cyr": null,
+          "title_ru": "Сумма взносов за участие в торгах",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 2025,
+      "code": "form_1001_4",
+      "order": 4,
+      "kind": "fixed",
+      "title_uz": "3-BOB. BIRJA AYLANMASI",
+      "title_cyr": null,
+      "title_ru": "ГЛАВА 3. ОБОРОТ БИРЖИ",
+      "title_kr": null,
+      "title_en": null,
+      "chapter_uz": "3-BOB",
+      "chapter_ru": "ГЛАВА 3",
+      "paragraph_uz": "",
+      "paragraph_ru": null,
+      "instruction_file_uz": null,
+      "instruction_file_ru": null,
+      "is_submittable": false,
+      "header": [
+        [
+          {
+            "text_uz": "Ko‘rsatkichlar nomi",
+            "text_ru": "Наименование показателей",
+            "rowspan": 2
+          },
+          {
+            "text_uz": "Satr kodi",
+            "text_ru": "Код строки",
+            "rowspan": 2
+          },
+          {
+            "text_uz": "Yil boshidan birja aylanmasi",
+            "text_ru": "Биржевой оборот с начала года",
+            "colspan": 2
+          }
+        ],
+        [
+          {
+            "text_uz": "ming so‘m",
+            "text_ru": "тысяч сум"
+          },
+          {
+            "text_uz": "ming AQSH dollari",
+            "text_ru": "тысяч долларов США"
+          }
+        ],
+        [
+          {
+            "text_uz": "A"
+          },
+          {
+            "text_uz": "B"
+          },
+          {
+            "text_uz": "1"
+          },
+          {
+            "text_uz": "2"
+          }
+        ]
+      ],
+      "body": [
+        {
+          "row": "301",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Birja pul aylanmasi - jami",
+              "text_ru": "Денежный оборот биржи – всего"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Shu jumladan (turlari bo‘yicha):",
+              "text_ru": "в том числе (по видам):"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "302",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Iste’mol mollari bo‘yicha",
+              "text_ru": "По потребительским товарам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "ulardan:",
+              "text_ru": "из них:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "303",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qishloq xo‘jalik mahsulotlari (chorvachilik, parrandachilik, baliqchilik xo‘jaligi, dehqonchilik mahsulotlari, yovvoyi o‘simliklarni qo‘shgan holda)",
+              "text_ru": "Сельскохозяйственная продукция (продукты животноводства, птицеводства,<br>рыбного хозяйства, земледелия, включая дикоросы)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "304",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Sanoat ishlab chiqarishi oziq-ovqat mahsulotlari",
+              "text_ru": "Продукты питания промышленной выработки"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "305",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Ichimliklar va tamaki mahsulotlari",
+              "text_ru": "Напитки и табачная продукция"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "306",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Yengil sanoat mollari",
+              "text_ru": "Товары легкой промышленности"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "307",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Madaniy-maishiy mollari, elektr asbob-uskunalari",
+              "text_ru": "Товары культурно-бытового назначения, электрическое оборудование и приборы"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "308",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Boshqa iste’mol mollari",
+              "text_ru": "Прочие потребительские товары"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "309",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Texnik ishlab chiqarish mahsulotlari bo‘yicha",
+              "text_ru": "По продукции производственно-технического назначения"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "ulardan:",
+              "text_ru": "из них:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "310",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Ma’danli mahsulotlar",
+              "text_ru": "Минеральные продукты"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "311",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Yoqilg‘i, neft, neft mahsulotlari va suyultirilgan gaz",
+              "text_ru": "Топливо, нефть, нефтепродукты и газ cжиженный"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "312",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Kimyo va u bilan bog‘liq sanoat tarmoqlari mahsulotlari",
+              "text_ru": "Продукция химической и связанных с ней отраслей промышленности"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "313",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Polimer va plastmassa hamda ulardan tayyorlangan buyumlar; qatron, kauchuk, rezina va ulardan tayyorlangan buyumlar",
+              "text_ru": "Полимеры и пластмассы и изделия из них; смолы; каучук, резина и изделия из них"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "314",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qora va rangli metallurgiya mahsulotlari (prokat va metall buyumlardan tashqari)",
+              "text_ru": "Продукция черной и цветной металлургии (исключая прокат и металлоизделия)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "315",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Metall prokati va metal buyumlar (qora va rangli metallar)",
+              "text_ru": "Прокат металлов и металлоизделия (черные и цветные металлы)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "316",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qora va rangli metallardan tayyorlangan quvurlar va kichik quvurchalar",
+              "text_ru": "Трубы и трубки из черных и цветных металлов"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "317",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "O‘rmon va yog‘ochni qayta ishlash sanoati mahsulotlari (sellyulyoza-qog‘oz mahsulotlarini qo‘shgan holda)",
+              "text_ru": "Продукция лесной и деревообрабатывающей промышленности<br>(включая целлюлозно-бумажную продукцию)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "318",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qurilish materiallari",
+              "text_ru": "Строительные материалы"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "319",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Mashinasozlik mahsulotlari, mexanik asbob-uskunalar, mashinalar, dastgohlar",
+              "text_ru": "Продукция машиностроения, механическое оборудование, машины, станки"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "320",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Hisoblash va tashkiliy ishlar texnikasi",
+              "text_ru": "Вычислительная техника и оргтехника"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "321",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Elektron, elektr asbob-uskunalar",
+              "text_ru": "Оборудование электрическое, электронное"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "322",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Kabel-o‘tkazgich mahsuloti",
+              "text_ru": "Кабельно-проводниковая продукция"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "323",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Temir yo‘l, havo, suv yo‘llari transport vositalari",
+              "text_ru": "Средства железнодорожного, воздушного, водного транспорта"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "324",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Yer usti transport vositalari",
+              "text_ru": "Средства наземного транспорта"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "325",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qishloq xo‘jalik va boshqa texnik ishlab chiqarish mahsulotlari",
+              "text_ru": "Сельскохозяйственная и другая продукция производственно-технического назначения"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "326",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Ehtiyot qismlar",
+              "text_ru": "Запасные части"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "327",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Kino, foto asbob uskunalar",
+              "text_ru": "Кино, фотооборудование"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "328",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Tibbiy asbob uskunalar",
+              "text_ru": "Медоборудование"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "329",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Ilmiy-texnik asboblar",
+              "text_ru": "Научно-технические приборы"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "330",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Texnik-ishlab chiqarish turdagi boshqa mahsulotlar",
+              "text_ru": "Прочие виды продукции производственно-технического назначения"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "331",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Boshqa moddiy, fond boyliklari va xizmatlar bo֥‘yicha",
+              "text_ru": "По прочим материальным, фондовым ценностям и услугам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "332",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Pul resurslari bo‘yicha",
+              "text_ru": "По денежным ресурсам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "333",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Qimmatli qog‘ozlar bo‘yicha",
+              "text_ru": "По ценным бумагам"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "334",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Valyuta bo‘yicha (milliy valyuta birligi hisobida)",
+              "text_ru": "По валюте (в пересчете на единицу национальной валюты)"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "301-satrdan:",
+              "text_ru": "из строки 301:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "335",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "Eksport, import, ichki shartnomalar",
+              "text_ru": "Экспорт, импорт, внутренние контракты"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": null,
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "shu jumladan:",
+              "text_ru": "в том числе:"
+            },
+            {},
+            {},
+            {}
+          ]
+        },
+        {
+          "row": "336",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "birja orqali eksport qilingan jami tovar va xizmatlar",
+              "text_ru": "всего экспортировано товаров и услуг через биржу"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "337",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "birja orqali import bo‘yicha olingan jami tovarlar",
+              "text_ru": "всего получено товаров через биржу по импорту"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        },
+        {
+          "row": "338",
+          "template": null,
+          "children": false,
+          "cells": [
+            {
+              "text_uz": "jami amalga oshirilgan Respublika ichki shartnomalari",
+              "text_ru": "всего осуществлено внутриреспубликанских контрактов"
+            },
+            {
+              "column": "g1"
+            },
+            {
+              "column": "g2"
+            },
+            {
+              "column": "g3"
+            }
+          ]
+        }
+      ],
+      "layout": {},
+      "columns": [
+        {
+          "key": "g1",
+          "number": 1,
+          "scope": "row",
+          "role": "row_code",
+          "value_type": "text",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "readonly",
+          "is_required": false,
+          "title_uz": "Satr kodi",
+          "title_cyr": null,
+          "title_ru": "Код строки",
+          "title_kr": null,
+          "title_en": null
+        },
+        {
+          "key": "g2",
+          "number": 2,
+          "scope": "row",
+          "role": "value",
+          "value_type": "number",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "editable",
+          "is_required": false,
+          "title_uz": "ming so‘m",
+          "title_cyr": null,
+          "title_ru": "тысяч сум",
+          "title_kr": null,
+          "title_en": null
+        },
+        {
+          "key": "g3",
+          "number": 3,
+          "scope": "row",
+          "role": "value",
+          "value_type": "number",
+          "precision": null,
+          "unit": null,
+          "code_group": null,
+          "mode": "editable",
+          "is_required": false,
+          "title_uz": "ming AQSH dollari",
+          "title_cyr": null,
+          "title_ru": "тысяч долларов США",
+          "title_kr": null,
+          "title_en": null
+        }
+      ],
+      "rows": [
+        {
+          "code": "301",
+          "order": 1,
+          "kind": "fixed",
+          "level": 0,
+          "has_children": false,
+          "title_uz": "Birja pul aylanmasi - jami",
+          "title_cyr": null,
+          "title_ru": "Денежный оборот биржи – всего",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "302",
+          "order": 2,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Iste’mol mollari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "По потребительским товарам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "303",
+          "order": 3,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Qishloq xo‘jalik mahsulotlari (chorvachilik, parrandachilik, baliqchilik xo‘jaligi, dehqonchilik mahsulotlari, yovvoyi o‘simliklarni qo‘shgan holda)",
+          "title_cyr": null,
+          "title_ru": "Сельскохозяйственная продукция (продукты животноводства, птицеводства,<br>рыбного хозяйства, земледелия, включая дикоросы)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "304",
+          "order": 4,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Sanoat ishlab chiqarishi oziq-ovqat mahsulotlari",
+          "title_cyr": null,
+          "title_ru": "Продукты питания промышленной выработки",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "305",
+          "order": 5,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Ichimliklar va tamaki mahsulotlari",
+          "title_cyr": null,
+          "title_ru": "Напитки и табачная продукция",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "306",
+          "order": 6,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Yengil sanoat mollari",
+          "title_cyr": null,
+          "title_ru": "Товары легкой промышленности",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "307",
+          "order": 7,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Madaniy-maishiy mollari, elektr asbob-uskunalari",
+          "title_cyr": null,
+          "title_ru": "Товары культурно-бытового назначения, электрическое оборудование и приборы",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "308",
+          "order": 8,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Boshqa iste’mol mollari",
+          "title_cyr": null,
+          "title_ru": "Прочие потребительские товары",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "309",
+          "order": 9,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Texnik ishlab chiqarish mahsulotlari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "По продукции производственно-технического назначения",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "310",
+          "order": 10,
+          "kind": "fixed",
+          "level": 2,
+          "has_children": false,
+          "title_uz": "Ma’danli mahsulotlar",
+          "title_cyr": null,
+          "title_ru": "Минеральные продукты",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "311",
+          "order": 11,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Yoqilg‘i, neft, neft mahsulotlari va suyultirilgan gaz",
+          "title_cyr": null,
+          "title_ru": "Топливо, нефть, нефтепродукты и газ cжиженный",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "312",
+          "order": 12,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Kimyo va u bilan bog‘liq sanoat tarmoqlari mahsulotlari",
+          "title_cyr": null,
+          "title_ru": "Продукция химической и связанных с ней отраслей промышленности",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "313",
+          "order": 13,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Polimer va plastmassa hamda ulardan tayyorlangan buyumlar; qatron, kauchuk, rezina va ulardan tayyorlangan buyumlar",
+          "title_cyr": null,
+          "title_ru": "Полимеры и пластмассы и изделия из них; смолы; каучук, резина и изделия из них",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "314",
+          "order": 14,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qora va rangli metallurgiya mahsulotlari (prokat va metall buyumlardan tashqari)",
+          "title_cyr": null,
+          "title_ru": "Продукция черной и цветной металлургии (исключая прокат и металлоизделия)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "315",
+          "order": 15,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Metall prokati va metal buyumlar (qora va rangli metallar)",
+          "title_cyr": null,
+          "title_ru": "Прокат металлов и металлоизделия (черные и цветные металлы)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "316",
+          "order": 16,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qora va rangli metallardan tayyorlangan quvurlar va kichik quvurchalar",
+          "title_cyr": null,
+          "title_ru": "Трубы и трубки из черных и цветных металлов",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "317",
+          "order": 17,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "O‘rmon va yog‘ochni qayta ishlash sanoati mahsulotlari (sellyulyoza-qog‘oz mahsulotlarini qo‘shgan holda)",
+          "title_cyr": null,
+          "title_ru": "Продукция лесной и деревообрабатывающей промышленности<br>(включая целлюлозно-бумажную продукцию)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "318",
+          "order": 18,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qurilish materiallari",
+          "title_cyr": null,
+          "title_ru": "Строительные материалы",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "319",
+          "order": 19,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Mashinasozlik mahsulotlari, mexanik asbob-uskunalar, mashinalar, dastgohlar",
+          "title_cyr": null,
+          "title_ru": "Продукция машиностроения, механическое оборудование, машины, станки",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "320",
+          "order": 20,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Hisoblash va tashkiliy ishlar texnikasi",
+          "title_cyr": null,
+          "title_ru": "Вычислительная техника и оргтехника",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "321",
+          "order": 21,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Elektron, elektr asbob-uskunalar",
+          "title_cyr": null,
+          "title_ru": "Оборудование электрическое, электронное",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "322",
+          "order": 22,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Kabel-o‘tkazgich mahsuloti",
+          "title_cyr": null,
+          "title_ru": "Кабельно-проводниковая продукция",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "323",
+          "order": 23,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Temir yo‘l, havo, suv yo‘llari transport vositalari",
+          "title_cyr": null,
+          "title_ru": "Средства железнодорожного, воздушного, водного транспорта",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "324",
+          "order": 24,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Yer usti transport vositalari",
+          "title_cyr": null,
+          "title_ru": "Средства наземного транспорта",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "325",
+          "order": 25,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Qishloq xo‘jalik va boshqa texnik ishlab chiqarish mahsulotlari",
+          "title_cyr": null,
+          "title_ru": "Сельскохозяйственная и другая продукция производственно-технического назначения",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "326",
+          "order": 26,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Ehtiyot qismlar",
+          "title_cyr": null,
+          "title_ru": "Запасные части",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "327",
+          "order": 27,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Kino, foto asbob uskunalar",
+          "title_cyr": null,
+          "title_ru": "Кино, фотооборудование",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "328",
+          "order": 28,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Tibbiy asbob uskunalar",
+          "title_cyr": null,
+          "title_ru": "Медоборудование",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "329",
+          "order": 29,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Ilmiy-texnik asboblar",
+          "title_cyr": null,
+          "title_ru": "Научно-технические приборы",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "330",
+          "order": 30,
+          "kind": "fixed",
+          "level": 3,
+          "has_children": false,
+          "title_uz": "Texnik-ishlab chiqarish turdagi boshqa mahsulotlar",
+          "title_cyr": null,
+          "title_ru": "Прочие виды продукции производственно-технического назначения",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "331",
+          "order": 31,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Boshqa moddiy, fond boyliklari va xizmatlar bo֥‘yicha",
+          "title_cyr": null,
+          "title_ru": "По прочим материальным, фондовым ценностям и услугам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "332",
+          "order": 32,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Pul resurslari bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "По денежным ресурсам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "333",
+          "order": 33,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Qimmatli qog‘ozlar bo‘yicha",
+          "title_cyr": null,
+          "title_ru": "По ценным бумагам",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "334",
+          "order": 34,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Valyuta bo‘yicha (milliy valyuta birligi hisobida)",
+          "title_cyr": null,
+          "title_ru": "По валюте (в пересчете на единицу национальной валюты)",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "335",
+          "order": 35,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "Eksport, import, ichki shartnomalar",
+          "title_cyr": null,
+          "title_ru": "Экспорт, импорт, внутренние контракты",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "336",
+          "order": 36,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "birja orqali eksport qilingan jami tovar va xizmatlar",
+          "title_cyr": null,
+          "title_ru": "всего экспортировано товаров и услуг через биржу",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "337",
+          "order": 37,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "birja orqali import bo‘yicha olingan jami tovarlar",
+          "title_cyr": null,
+          "title_ru": "всего получено товаров через биржу по импорту",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        },
+        {
+          "code": "338",
+          "order": 38,
+          "kind": "fixed",
+          "level": 1,
+          "has_children": false,
+          "title_uz": "jami amalga oshirilgan Respublika ichki shartnomalari",
+          "title_cyr": null,
+          "title_ru": "всего осуществлено внутриреспубликанских контрактов",
+          "title_kr": null,
+          "title_en": null,
+          "cells": {}
+        }
+      ],
+      "rules": []
+    },
+    {
+      "id": 2026,
+      "code": "form_1001_5",
+      "order": 5,
+      "kind": "fixed",
+      "title_uz": "Yakuniy qism",
+      "title_cyr": null,
+      "title_ru": "Заключительная часть",
+      "title_kr": null,
+      "title_en": null,
+      "chapter_uz": "Yakuniy qism",
+      "chapter_ru": "Заключительная часть",
+      "paragraph_uz": "",
+      "paragraph_ru": null,
+      "instruction_file_uz": null,
+      "instruction_file_ru": null,
+      "is_submittable": true,
+      "header": [],
+      "body": [],
+      "layout": {},
+      "columns": [],
+      "rows": [],
+      "rules": []
+    }
+  ]
+}

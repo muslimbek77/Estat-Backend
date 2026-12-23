@@ -1,0 +1,58 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'estat/form-constructor.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">Bosh sahifa</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin:core_formversion_constructor_index' %}">Forma konstruktori</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin:core_formversion_change' version.pk %}">{{ version }}</a></li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<div id="form-constructor" class="fc">
+  <form hidden>{% csrf_token %}</form>
+  <header class="fc-mast">
+    <div>
+      <p class="fc-kicker">{{ version.form.code }} / {{ version.year }} <span>{{ version.get_status_display }}</span></p>
+      <h2>{{ version.title_uz|default:version.form.name_uz|striptags }}</h2>
+    </div>
+    <div class="fc-save">
+      <p id="fc-message" role="status" aria-live="polite">Yuklanmoqda...</p>
+      <button class="fc-primary" id="fc-save" type="button" hidden disabled>Saqlash</button>
+    </div>
+  </header>
+  <div class="fc-layout">
+    <nav class="fc-panel fc-nav" aria-label="Forma bo'limlari">
+      <h3>Bo'limlar</h3>
+      <div id="fc-sections"></div>
+      <button id="fc-section-add" type="button" hidden>+ Bo'lim</button>
+      <button id="fc-submit-rules" type="button" hidden>Yakuniy qoidalar</button>
+    </nav>
+    <section class="fc-panel fc-canvas" aria-label="Jadval maketi">
+      <div class="fc-toolbar">
+        <div><h3 id="fc-title">Jadval</h3><p id="fc-meta"></p></div>
+        <div class="fc-controls">
+          <label for="fc-language">Ko'rik tili</label>
+          <select id="fc-language"><option value="uz">UZ</option><option value="cyr">CYR</option><option value="ru">RU</option><option value="kr">KR</option><option value="en">EN</option></select>
+          <button id="fc-preview" type="button" aria-pressed="false">Ko'rik</button>
+        </div>
+      </div>
+      <div id="fc-actions" class="fc-actions"></div>
+      <div id="fc-canvas" class="fc-scroll" tabindex="0" role="region" aria-label="Forma ko'rinishi"></div>
+      <div id="fc-paging" class="fc-actions"></div>
+    </section>
+    <aside class="fc-panel fc-properties" aria-labelledby="fc-inspector-title">
+      <h3 id="fc-inspector-title" tabindex="-1">Sozlamalar</h3>
+      <div id="fc-inspector"></div>
+    </aside>
+  </div>
+  <noscript>Konstruktorni ishlatish uchun JavaScript yoqilgan bo'lishi kerak.</noscript>
+</div>
+{{ builder|json_script:"fc-config" }}
+<script src="{% static 'estat/form-constructor.js' %}" defer></script>
+{% endblock %}

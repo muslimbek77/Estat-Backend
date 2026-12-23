@@ -47,6 +47,7 @@ dist/
 build/
 
 # Ichki ishchi qaydlar va shaxsiy hisobotlar
+artifacts/
 work-tree.txt
 Untitled-*.md
 My Daily Report/

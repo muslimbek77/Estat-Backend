@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% load static jazzmin %}
+
+{% block sidebar %}
+{% if jazzmin_settings.show_sidebar %}
+<aside class="app-sidebar {{ jazzmin_ui.sidebar_classes }}" id="jazzy-sidebar" data-bs-theme="light">
+  <div class="sidebar-brand">
+    <a href="{% url 'admin:index' %}" class="brand-link {{ jazzmin_ui.brand_classes }}" id="jazzy-logo">
+      <img src="{% static jazzmin_settings.site_logo %}" alt="" class="{{ jazzmin_settings.site_logo_classes }} brand-image opacity-75 shadow">
+      <span class="brand-text fw-light">{{ jazzmin_settings.site_brand }}</span>
+    </a>
+  </div>
+  <div class="sidebar-wrapper">
+    <div class="estat-side-account">
+      <i class="fas fa-user-circle" aria-hidden="true"></i>
+      {% if perms|can_view_self %}
+        <a href="{% jazzy_admin_url request.user request.current_app|default:'admin' %}">{{ request.user }}</a>
+      {% else %}
+        <span>{{ request.user }}</span>
+      {% endif %}
+    </div>
+    <nav class="estat-side" aria-label="Asosiy menyu" id="jazzy-navigation">
+      {% url 'admin:index' as dashboard_url %}
+      <a class="nav-link{% if request.path == dashboard_url %} active{% endif %}" href="{{ dashboard_url }}"{% if request.path == dashboard_url %} aria-current="page"{% endif %}>
+        <i class="fas fa-home" aria-hidden="true"></i><span>Bosh sahifa</span>
+      </a>
+      {% if estat_constructor_url %}
+      <a class="nav-link estat-side-constructor{% if estat_constructor_active %} active{% endif %}" href="{{ estat_constructor_url }}"{% if estat_constructor_active %} aria-current="location"{% endif %}>
+        <i class="fas fa-table" aria-hidden="true"></i><span>Forma konstruktori</span>
+      </a>
+      {% endif %}
+      {% for group in estat_navigation %}
+        <section class="estat-side-group" aria-labelledby="estat-menu-group-{{ forloop.counter }}">
+          <h2 id="estat-menu-group-{{ forloop.counter }}">
+            <i class="{{ group.icon }}" aria-hidden="true"></i><span>{{ group.title }}</span>
+          </h2>
+          <ul>
+            {% for model in group.links %}
+              {% if model.admin_url %}
+              <li><a class="nav-link{% if model.active %} active{% endif %}" href="{{ model.admin_url }}"{% if model.active %} aria-current="location"{% endif %}>{{ model.name }}</a></li>
+              {% elif model.add_url %}
+              <li><a class="nav-link" href="{{ model.add_url }}">{{ model.name }} qo'shish</a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+      {% if estat_navigation %}
+      <a class="nav-link estat-side-directory" href="{{ dashboard_url }}#barcha-bolimlar">
+        <i class="fas fa-list-ul" aria-hidden="true"></i><span>Barcha bo'limlar</span>
+      </a>
+      {% endif %}
+    </nav>
+  </div>
+</aside>
+{% endif %}
+{% endblock %}

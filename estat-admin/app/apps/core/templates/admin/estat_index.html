@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content_title %}Boshqaruv paneli{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item active" aria-current="page">Bosh sahifa</li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<section class="estat-home col-12" aria-label="Boshqaruv bo'limlari">
+  {% if estat_constructor_url %}
+  <section class="estat-constructor-entry" aria-label="Forma konstruktori">
+    <div>
+      <h2>Forma konstruktori</h2>
+      <p>Versiyani tanlang va jadvalni ko'rib turib tahrirlang.</p>
+    </div>
+    <a class="estat-constructor-button" href="{{ estat_constructor_url }}">
+      <i class="fas fa-table" aria-hidden="true"></i> Konstruktorni ochish
+    </a>
+  </section>
+  {% endif %}
+  {% if estat_shortcuts %}
+  <nav class="estat-shortcuts" aria-label="Tezkor kirish">
+    {% for shortcut in estat_shortcuts %}
+    <a class="estat-shortcut" href="{{ shortcut.url }}">
+      <i class="{{ shortcut.icon }}" aria-hidden="true"></i>
+      <strong>{{ shortcut.title }}</strong>
+      <span>{{ shortcut.description }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% if estat_navigation %}
+  <h2 id="barcha-bolimlar">Barcha bo'limlar</h2>
+  <div class="estat-directory">
+    {% for group in estat_navigation %}
+    <details>
+      <summary>{{ group.title }}</summary>
+      <ul>
+        {% for model in group.links %}
+        <li>
+          {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>
+          {% else %}<span>{{ model.name }}</span>{% endif %}
+          {% if model.add_url %}<a href="{{ model.add_url }}" aria-label="{{ model.name }} / {% translate 'Add' %}">{% translate 'Add' %}</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>{% translate "You don’t have permission to view or edit anything." %}</p>
+  {% endif %}
+  {% load log %}
+  {% get_admin_log 6 as recent_actions for_user user %}
+  {% if recent_actions %}
+  <details class="estat-home-history">
+    <summary>Oxirgi amallarim</summary>
+    <ul>
+      {% for action in recent_actions %}
+      <li>
+        {% if not action.is_deletion and action.get_admin_url %}
+        <a href="{{ action.get_admin_url }}">{{ action.object_repr }}</a>
+        {% else %}{{ action.object_repr }}{% endif %}
+        <span>{{ action.action_time|date:"d.m.Y H:i" }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}
